@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { onClickOutside } from '@vueuse/core';
+import axios from 'axios';
+import Swal from 'sweetalert2';
 import {
     Calendar as CalendarIcon,
     Clock,
@@ -11,12 +13,15 @@ import {
     Users,
     Building2,
     CalendarDays,
+    CalendarCheck2,
     Search,
     ChevronDown,
     X,
     CalendarPlus,
     MapPin,
-    Eye
+    Eye,
+    LogIn,
+    LogOut
 } from 'lucide-vue-next';
 import { ref, computed, watch, onMounted } from 'vue';
 import { Badge } from '@/components/ui/badge';
@@ -54,9 +59,14 @@ interface Booking {
         floor?: string;
     };
     requester: {
+        id?: number;
         name: string;
         org?: string;
     };
+    checked_in_at?: string | null;
+    checked_out_at?: string | null;
+    can_check_in?: boolean;
+    can_check_out?: boolean;
 }
 
 interface Filters {
@@ -66,6 +76,7 @@ interface Filters {
 
 const props = defineProps<{
     myBookings: Booking[];
+    myTodayBookings: Booking[];
     todaySchedule: Booking[];
     bookings: Booking[];
     rooms: Room[];
@@ -110,6 +121,106 @@ const formatDateDMY = (dateStr: string) => {
 
 const formatTime = (timeStr: string) => {
     return timeStr.substring(0, 5);
+};
+
+const formatDateTime = (value?: string | null) => {
+    if (!value) {
+        return '-';
+    }
+
+    return new Intl.DateTimeFormat('id-ID', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+    }).format(new Date(value));
+};
+
+const reloadDashboardBookings = () => {
+    router.reload({ only: ['myTodayBookings', 'myBookings', 'todaySchedule'] });
+};
+
+const confirmCheckIn = (booking: Booking) => {
+    Swal.fire({
+        title: 'Check-in Ruangan?',
+        text: `Konfirmasi bahwa Anda akan mulai menggunakan ruangan "${booking.room.name}" untuk "${booking.title}".`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#1e3a8a',
+        cancelButtonColor: '#64748b',
+        confirmButtonText: 'Ya, Check-in',
+        cancelButtonText: 'Batal',
+        background: document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff',
+        color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+    }).then(async (result) => {
+        if (result.isConfirmed) {
+            try {
+                const response = await axios.post(`/api/bookings/${booking.id}/check-in`);
+
+                Swal.fire({
+                    title: 'Check-in Berhasil!',
+                    text: response.data.message,
+                    icon: 'success',
+                    confirmButtonColor: '#1e3a8a',
+                    background: document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff',
+                    color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                });
+
+                reloadDashboardBookings();
+            } catch (err: any) {
+                Swal.fire({
+                    title: 'Gagal Check-in!',
+                    text: err.response?.data?.message || 'Terjadi kesalahan saat melakukan check-in.',
+                    icon: 'error',
+                    confirmButtonColor: '#1e3a8a',
+                    background: document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff',
+                    color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                });
+            }
+        }
+    });
+};
+
+const confirmCheckOut = (booking: Booking) => {
+    Swal.fire({
+        title: 'Check-out Ruangan?',
+        text: `Konfirmasi bahwa rapat "${booking.title}" telah selesai dan Anda mengembalikan ruangan "${booking.room.name}".`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#1e3a8a',
+        cancelButtonColor: '#64748b',
+        confirmButtonText: 'Ya, Check-out',
+        cancelButtonText: 'Batal',
+        background: document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff',
+        color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+    }).then(async (result) => {
+        if (result.isConfirmed) {
+            try {
+                const response = await axios.post(`/api/bookings/${booking.id}/check-out`);
+
+                Swal.fire({
+                    title: 'Check-out Berhasil!',
+                    text: response.data.message,
+                    icon: 'success',
+                    confirmButtonColor: '#1e3a8a',
+                    background: document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff',
+                    color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                });
+
+                reloadDashboardBookings();
+            } catch (err: any) {
+                Swal.fire({
+                    title: 'Gagal Check-out!',
+                    text: err.response?.data?.message || 'Terjadi kesalahan saat melakukan check-out.',
+                    icon: 'error',
+                    confirmButtonColor: '#1e3a8a',
+                    background: document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff',
+                    color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                });
+            }
+        }
+    });
 };
 
 // ───────── Calendar / Schedule Section States & Logic ─────────
@@ -441,6 +552,79 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
                     </Button>
                 </div>
             </div>
+
+            <!-- Check-in / Check-out Rapat Saya Hari Ini -->
+            <Card class="border-slate-100 dark:border-slate-800 w-full shadow-xs">
+                <CardHeader class="pb-3 border-b border-slate-50 dark:border-slate-800/50">
+                    <div class="flex items-center gap-2 text-blue-900 dark:text-blue-400">
+                        <CalendarCheck2 class="h-5 w-5" />
+                        <CardTitle class="text-lg">Check-in & Check-out Rapat Saya</CardTitle>
+                    </div>
+                    <CardDescription>
+                        Konfirmasi kehadiran saat mulai menggunakan ruangan dan check-out setelah rapat selesai.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent class="pt-4">
+                    <div v-if="myTodayBookings.length === 0"
+                        class="py-6 text-center text-sm text-muted-foreground">
+                        Tidak ada rapat Anda yang disetujui untuk hari ini.
+                    </div>
+                    <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        <div v-for="meeting in myTodayBookings" :key="meeting.id"
+                            class="p-4 border border-slate-100 dark:border-slate-800 rounded-xl bg-slate-50/50 dark:bg-slate-900/50 flex flex-col gap-3">
+                            <div class="flex items-start gap-3">
+                                <div class="p-2 bg-blue-50 dark:bg-blue-950/40 rounded-lg text-blue-900 dark:text-blue-400 shrink-0">
+                                    <CalendarCheck2 class="h-4 w-4" />
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                                        {{ meeting.title }}
+                                    </p>
+                                    <div class="flex flex-col gap-1 mt-1.5 text-xs text-muted-foreground">
+                                        <span class="flex items-center gap-1">
+                                            <MapPin class="h-3 w-3 shrink-0" />
+                                            {{ meeting.room?.name }} {{ meeting.room?.floor ? `(Lt. ${meeting.room.floor})` : '' }}
+                                        </span>
+                                        <span class="flex items-center gap-1 font-medium text-slate-700 dark:text-slate-300">
+                                            <Clock class="h-3 w-3 shrink-0" />
+                                            {{ formatTimeRange(meeting.start_hour, meeting.finish_hour) }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-2 mt-auto pt-2 border-t border-slate-100 dark:border-slate-800">
+                                <div class="text-[11px] text-muted-foreground">
+                                    <span v-if="meeting.checked_out_at" class="font-medium text-slate-500">
+                                        Check-out {{ formatDateTime(meeting.checked_out_at) }}
+                                    </span>
+                                    <span v-else-if="meeting.checked_in_at" class="font-semibold text-emerald-600 dark:text-emerald-400">
+                                        Check-in {{ formatDateTime(meeting.checked_in_at) }}
+                                    </span>
+                                    <span v-else-if="meeting.can_check_in" class="font-medium text-blue-900 dark:text-blue-400">
+                                        Siap check-in
+                                    </span>
+                                    <span v-else>Menunggu jam rapat</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <Button v-if="meeting.can_check_in" size="sm"
+                                        class="h-8 bg-emerald-600 hover:bg-emerald-700 text-white text-xs cursor-pointer gap-1.5 shadow-xs"
+                                        @click="confirmCheckIn(meeting)">
+                                        <LogIn class="h-3.5 w-3.5" />
+                                        Check-in
+                                    </Button>
+                                    <Button v-if="meeting.can_check_out" size="sm"
+                                        class="h-8 bg-amber-600 hover:bg-amber-700 text-white text-xs cursor-pointer gap-1.5 shadow-xs"
+                                        @click="confirmCheckOut(meeting)">
+                                        <LogOut class="h-3.5 w-3.5" />
+                                        Check-out
+                                    </Button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
 
             <!-- Agenda Rapat (Top Card with Toggle Tab Hari Ini & Mendatang) -->
             <Card class="border-slate-100 dark:border-slate-800 w-full shadow-xs">
@@ -830,10 +1014,18 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
                                         {{ formatTimeRange(booking.start_hour, booking.finish_hour) }}
                                     </td>
                                     <td class="py-3.5 text-center">
-                                        <Badge :variant="getStatusBadge(booking.status).variant"
-                                            :class="getStatusBadge(booking.status).class">
-                                            {{ getStatusBadge(booking.status).label }}
-                                        </Badge>
+                                        <div class="flex flex-col items-center gap-1">
+                                            <Badge :variant="getStatusBadge(booking.status).variant"
+                                                :class="getStatusBadge(booking.status).class">
+                                                {{ getStatusBadge(booking.status).label }}
+                                            </Badge>
+                                            <span v-if="booking.checked_out_at" class="text-[10px] text-slate-500">
+                                                Check-out {{ formatDateTime(booking.checked_out_at) }}
+                                            </span>
+                                            <span v-else-if="booking.checked_in_at" class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                                                Check-in {{ formatDateTime(booking.checked_in_at) }}
+                                            </span>
+                                        </div>
                                     </td>
                                 </tr>
                             </tbody>

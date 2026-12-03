@@ -15,6 +15,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('/bookings', [BookingController::class, 'store']);
     Route::put('/bookings/{book}', [BookingController::class, 'update']);
     Route::delete('/bookings/{book}', [BookingController::class, 'destroy']);
+    Route::post('/bookings/{book}/check-in', [BookingController::class, 'checkIn']);
+    Route::post('/bookings/{book}/check-out', [BookingController::class, 'checkOut']);
     Route::get('/bookings/{book}', [BookingController::class, 'show']);
 
     // Admin REST API Routes

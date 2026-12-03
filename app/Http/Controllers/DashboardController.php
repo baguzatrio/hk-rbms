@@ -77,6 +77,12 @@ class DashboardController extends Controller
                 ->orderBy('start_hour')
                 ->get()
                 ->map(fn($b) => $this->formatBook($b)),
+            'myTodayBookings' => $this->activeTodayQuery()
+                ->where('requester_id', $user->id)
+                ->with('room')
+                ->orderBy('start_hour')
+                ->get()
+                ->map(fn($b) => $this->formatBook($b)),
             'bookings'      => $calendarBookings,
             'rooms'         => Room::active()->select('id', 'name', 'floor')->get(),
             'organizations' => \App\Models\Organization::select('id', 'name', 'shortname')->get(),
@@ -94,6 +100,10 @@ class DashboardController extends Controller
             'end_date'    => $book->end_date?->format('Y-m-d'),
             'start_hour'  => $book->start_hour,
             'finish_hour' => $book->finish_hour,
+            'checked_in_at'  => $book->checked_in_at?->toJSON(),
+            'checked_out_at' => $book->checked_out_at?->toJSON(),
+            'can_check_in'   => $book->canCheckIn(),
+            'can_check_out'  => $book->canCheckOut(),
             'room'        => $book->room ? [
                 'id'   => $book->room->id,
                 'name' => $book->room->name,

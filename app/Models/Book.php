@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -46,6 +47,16 @@ class Book extends Model
                     $activity->event = 'cancelled';
                 }
             }
+
+            if ($this->isDirty('checked_in_at')) {
+                $activity->description = "Check-in ruangan: {$this->title}";
+                $activity->event = 'checked_in';
+            }
+
+            if ($this->isDirty('checked_out_at')) {
+                $activity->description = "Check-out ruangan: {$this->title}";
+                $activity->event = 'checked_out';
+            }
         }
     }
 
@@ -54,6 +65,7 @@ class Book extends Model
         'start_date', 'end_date', 'start_hour', 'finish_hour',
         'status', 'notes', 'remarks',
         'approved_by', 'approved_at', 'cancelled_at',
+        'checked_in_at', 'checked_out_at',
         'pic_name', 'participants',
     ];
 
@@ -62,6 +74,8 @@ class Book extends Model
         'end_date'     => 'date',
         'approved_at'  => 'datetime',
         'cancelled_at' => 'datetime',
+        'checked_in_at' => 'datetime',
+        'checked_out_at' => 'datetime',
     ];
 
     // ── Relasi ──────────────────────────────────────────
@@ -108,6 +122,39 @@ class Book extends Model
     public function isApproved(): bool
     {
         return $this->status === 'approved';
+    }
+
+    public function isCheckedIn(): bool
+    {
+        return $this->checked_in_at !== null;
+    }
+
+    public function isCheckedOut(): bool
+    {
+        return $this->checked_out_at !== null;
+    }
+
+    /**
+     * Check-in dibuka 15 menit sebelum jam mulai hingga jam selesai rapat.
+     */
+    public function canCheckIn(?Carbon $now = null): bool
+    {
+        if (! $this->isApproved() || $this->isCheckedIn() || $this->isCheckedOut()) {
+            return false;
+        }
+
+        $now = $now ?? now();
+        $start = Carbon::parse($this->start_date->format('Y-m-d').' '.$this->start_hour);
+        $endDate = $this->end_date ?? $this->start_date;
+        $finish = Carbon::parse($endDate->format('Y-m-d').' '.$this->finish_hour);
+
+        return $now->greaterThanOrEqualTo($start->copy()->subMinutes(15))
+            && $now->lessThanOrEqualTo($finish);
+    }
+
+    public function canCheckOut(): bool
+    {
+        return $this->isCheckedIn() && ! $this->isCheckedOut();
     }
 
     /**
