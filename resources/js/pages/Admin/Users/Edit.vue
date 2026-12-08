@@ -102,13 +102,13 @@ const submit = async () => {
 
 const handleResetPassword = () => {
     Swal.fire({
-        title: 'Reset Password',
+        title: 'Atur Ulang Kata Sandi',
         text: `Masukkan password baru untuk user "${props.user.name}"`,
         input: 'password',
         inputLabel: 'Password Baru',
         inputPlaceholder: 'Minimal 8 karakter',
         showCancelButton: true,
-        confirmButtonText: 'Reset',
+        confirmButtonText: 'Atur Ulang',
         cancelButtonText: 'Batal',
         confirmButtonColor: '#1e3a8a',
         cancelButtonColor: '#64748b',
@@ -205,7 +205,7 @@ const handleResetPassword = () => {
                                 <Label for="role">Peran Akses (Role)</Label>
                                 <select id="role" v-model="form.role" required
                                     class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 font-semibold focus:outline-hidden focus:ring-1 focus:ring-blue-900 focus:border-blue-900 dark:focus:ring-blue-600 dark:focus:border-blue-600 cursor-pointer">
-                                    <option value="user">User</option>
+                                    <option value="user">Pengguna</option>
                                     <option value="admin">Administrator</option>
                                 </select>
                                 <InputError :message="errors.role" />
@@ -222,7 +222,7 @@ const handleResetPassword = () => {
                             </div>
                         </div>
 
-                        <!-- Reset Password Card Shortcut -->
+                        <!-- Atur Ulang Kata Sandi Card Shortcut -->
                         <div class="border-t border-slate-100 dark:border-slate-800/80 pt-6 mt-6">
                             <div
                                 class="bg-slate-50/50 dark:bg-slate-950/20 border border-slate-100 dark:border-slate-800/80 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -235,7 +235,7 @@ const handleResetPassword = () => {
                                     class="text-xs gap-1.5 border-slate-200 dark:border-slate-800 cursor-pointer text-slate-700 hover:text-slate-905 dark:text-slate-300 shrink-0"
                                     @click="handleResetPassword">
                                     <KeyRound class="h-3.5 w-3.5 text-slate-400" />
-                                    Reset Kata Sandi
+                                    Atur Ulang Kata Sandi
                                 </Button>
                             </div>
                         </div>

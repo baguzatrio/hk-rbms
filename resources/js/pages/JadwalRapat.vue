@@ -423,7 +423,7 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
             <div class="flex flex-col sm:flex-row gap-4">
                 <!-- Rooms Filter Dropdown -->
                 <div class="space-y-2 relative flex-1 max-w-xs md:max-w-sm" ref="roomDropdownRef">
-                    <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Filter Ruangan</label>
+                    <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Saring Ruangan</label>
                     <div>
                         <!-- Dropdown Trigger Button -->
                         <Button variant="outline" size="sm"
@@ -479,7 +479,7 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
 
                 <!-- Divisi Filter Dropdown -->
                 <div class="space-y-2 relative flex-1 max-w-xs md:max-w-sm" ref="orgDropdownRef">
-                    <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Filter Divisi</label>
+                    <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Saring Divisi</label>
                     <div>
                         <!-- Dropdown Trigger Button -->
                         <Button variant="outline" size="sm"
@@ -839,7 +839,7 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
                         class="bg-blue-900 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700 text-white cursor-pointer gap-2"
                         @click="goToCreateBooking(selectedCalendarDate!)">
                         <CalendarIcon class="h-4 w-4" />
-                        Buat Booking di Tanggal Ini
+                        Buat Pemesanan di Tanggal Ini
                     </Button>
                 </div>
             </div>

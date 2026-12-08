@@ -20,10 +20,10 @@ const inputEmail = ref(props.email);
 
 <template>
     <AuthLayout
-        title="Reset password"
-        description="Please enter your new password below"
+        title="Atur ulang kata sandi"
+        description="Masukkan kata sandi baru Anda di bawah ini"
     >
-        <Head title="Reset password" />
+        <Head title="Atur ulang kata sandi" />
 
         <Form
             v-bind="update.form()"
@@ -33,7 +33,7 @@ const inputEmail = ref(props.email);
         >
             <div class="grid gap-6">
                 <div class="grid gap-2">
-                    <Label for="email">Email</Label>
+                    <Label for="email">Alamat email</Label>
                     <Input
                         id="email"
                         type="email"
@@ -47,28 +47,28 @@ const inputEmail = ref(props.email);
                 </div>
 
                 <div class="grid gap-2">
-                    <Label for="password">Password</Label>
+                    <Label for="password">Kata sandi baru</Label>
                     <PasswordInput
                         id="password"
                         name="password"
                         autocomplete="new-password"
                         class="mt-1 block w-full"
                         autofocus
-                        placeholder="Password"
+                        placeholder="Kata sandi baru"
                     />
                     <InputError :message="errors.password" />
                 </div>
 
                 <div class="grid gap-2">
                     <Label for="password_confirmation">
-                        Confirm password
+                        Konfirmasi kata sandi
                     </Label>
                     <PasswordInput
                         id="password_confirmation"
                         name="password_confirmation"
                         autocomplete="new-password"
                         class="mt-1 block w-full"
-                        placeholder="Confirm password"
+                        placeholder="Konfirmasi kata sandi"
                     />
                     <InputError :message="errors.password_confirmation" />
                 </div>
@@ -80,7 +80,7 @@ const inputEmail = ref(props.email);
                     data-test="reset-password-button"
                 >
                     <Spinner v-if="processing" />
-                    Reset password
+                    Atur ulang kata sandi
                 </Button>
             </div>
         </Form>

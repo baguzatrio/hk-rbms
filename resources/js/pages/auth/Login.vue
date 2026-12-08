@@ -21,7 +21,7 @@ defineProps<{
 <template>
     <AuthBase>
 
-        <Head title="Log in" />
+        <Head title="Masuk" />
 
         <div v-if="status" class="mb-4 text-center text-sm font-medium text-green-600">
             {{ status }}
@@ -31,7 +31,7 @@ defineProps<{
             class="flex flex-col gap-6">
             <div class="grid gap-6">
                 <div class="grid gap-2">
-                    <Label for="email">Email address</Label>
+                    <Label for="email">Alamat email</Label>
                     <Input id="email" type="email" name="email" required autofocus :tabindex="1" autocomplete="email"
                         placeholder="email@hutamakarya.com" />
                     <InputError :message="errors.email" />
@@ -39,19 +39,19 @@ defineProps<{
 
                 <div class="grid gap-2">
                     <div class="flex items-center justify-between">
-                        <Label for="password">Password</Label>
+                        <Label for="password">Kata sandi</Label>
                         <TextLink v-if="canResetPassword" :href="request()" class="text-sm" :tabindex="5">
-                            Forgot password?
+                            Lupa kata sandi?
                         </TextLink>
                     </div>
                     <PasswordInput id="password" name="password" required :tabindex="2" autocomplete="current-password"
-                        placeholder="Password" />
+                        placeholder="Kata sandi" />
                     <InputError :message="errors.password" />
                 </div>
 
                 <Button type="submit" class="mt-4 w-full" :tabindex="4" :disabled="processing" data-test="login-button">
                     <Spinner v-if="processing" />
-                    Log in
+                    Masuk
                 </Button>
             </div>
         </Form>

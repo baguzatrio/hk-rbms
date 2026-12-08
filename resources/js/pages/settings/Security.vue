@@ -31,7 +31,7 @@ withDefaults(defineProps<Props>(), {
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
-        title: 'Security settings',
+        title: 'Pengaturan keamanan',
         href: edit(),
     },
 ];
@@ -44,16 +44,16 @@ onUnmounted(() => clearTwoFactorAuthData());
 
 <template>
     <AppLayout :breadcrumbs="breadcrumbs">
-        <Head title="Security settings" />
+        <Head title="Pengaturan Keamanan" />
 
-        <h1 class="sr-only">Security settings</h1>
+        <h1 class="sr-only">Pengaturan keamanan</h1>
 
         <SettingsLayout>
             <div class="space-y-6">
                 <Heading
                     variant="small"
-                    title="Update password"
-                    description="Ensure your account is using a long, random password to stay secure"
+                    title="Perbarui kata sandi"
+                    description="Gunakan kata sandi yang panjang dan acak agar akun tetap aman"
                 />
 
                 <Form
@@ -71,39 +71,39 @@ onUnmounted(() => clearTwoFactorAuthData());
                     v-slot="{ errors, processing, recentlySuccessful }"
                 >
                     <div class="grid gap-2">
-                        <Label for="current_password">Current password</Label>
+                        <Label for="current_password">Kata sandi saat ini</Label>
                         <PasswordInput
                             id="current_password"
                             name="current_password"
                             class="mt-1 block w-full"
                             autocomplete="current-password"
-                            placeholder="Current password"
+                            placeholder="Kata sandi saat ini"
                         />
                         <InputError :message="errors.current_password" />
                     </div>
 
                     <div class="grid gap-2">
-                        <Label for="password">New password</Label>
+                        <Label for="password">Kata sandi baru</Label>
                         <PasswordInput
                             id="password"
                             name="password"
                             class="mt-1 block w-full"
                             autocomplete="new-password"
-                            placeholder="New password"
+                            placeholder="Kata sandi baru"
                         />
                         <InputError :message="errors.password" />
                     </div>
 
                     <div class="grid gap-2">
                         <Label for="password_confirmation"
-                            >Confirm password</Label
+                            >Konfirmasi kata sandi</Label
                         >
                         <PasswordInput
                             id="password_confirmation"
                             name="password_confirmation"
                             class="mt-1 block w-full"
                             autocomplete="new-password"
-                            placeholder="Confirm password"
+                            placeholder="Konfirmasi kata sandi"
                         />
                         <InputError :message="errors.password_confirmation" />
                     </div>
@@ -113,7 +113,7 @@ onUnmounted(() => clearTwoFactorAuthData());
                             :disabled="processing"
                             data-test="update-password-button"
                         >
-                            Save password
+                            Simpan kata sandi
                         </Button>
 
                         <Transition
@@ -126,7 +126,7 @@ onUnmounted(() => clearTwoFactorAuthData());
                                 v-show="recentlySuccessful"
                                 class="text-sm text-neutral-600"
                             >
-                                Saved.
+                                Tersimpan.
                             </p>
                         </Transition>
                     </div>
@@ -156,7 +156,7 @@ onUnmounted(() => clearTwoFactorAuthData());
                             v-if="hasSetupData"
                             @click="showSetupModal = true"
                         >
-                            <ShieldCheck />Continue setup
+                            <ShieldCheck />Lanjutkan pengaturan
                         </Button>
                         <Form
                             v-else
@@ -165,7 +165,7 @@ onUnmounted(() => clearTwoFactorAuthData());
                             #default="{ processing }"
                         >
                             <Button type="submit" :disabled="processing">
-                                Enable 2FA
+                                Aktifkan 2FA
                             </Button>
                         </Form>
                     </div>
@@ -188,7 +188,7 @@ onUnmounted(() => clearTwoFactorAuthData());
                                 type="submit"
                                 :disabled="processing"
                             >
-                                Disable 2FA
+                                Nonaktifkan 2FA
                             </Button>
                         </Form>
                     </div>

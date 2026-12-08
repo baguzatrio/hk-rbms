@@ -105,7 +105,7 @@ const submit = async () => {
             <!-- Form Card -->
             <Card class="border-slate-100 min-w-2xl dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
                 <CardHeader class="pb-4">
-                    <CardTitle class="text-base font-bold">Form Edit Data Divisi</CardTitle>
+                    <CardTitle class="text-base font-bold">Formulir Ubah Data Divisi</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form @submit.prevent="submit" class="space-y-6">

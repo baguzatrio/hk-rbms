@@ -89,7 +89,7 @@ const qrCodeUrl = computed(() => {
 
 <template>
 
-    <Head :title="`${room.name} - TV Display`" />
+    <Head :title="`${room.name} - Tampilan Layar TV`" />
 
     <div
         class="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col justify-between p-8 font-sans transition-colors duration-300 relative text-slate-800 dark:text-slate-100 selection:bg-red-500 selection:text-white">
@@ -254,7 +254,7 @@ const qrCodeUrl = computed(() => {
                 class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800/60 rounded-2xl p-6 shadow-xs flex flex-col items-center justify-center text-center">
                 <div class="mb-3">
                     <h4 class="text-sm font-bold text-slate-950 dark:text-white uppercase tracking-wider">
-                        Pindai Untuk Booking
+                        Pindai untuk Pemesanan
                     </h4>
                     <p class="text-xs text-slate-400 mt-1">
                         Informasi Jadwal Ruang Rapat
@@ -262,7 +262,7 @@ const qrCodeUrl = computed(() => {
                 </div>
 
                 <div class="p-2 bg-white rounded-xl border border-slate-100 shadow-xs flex items-center justify-center">
-                    <img v-if="qrCodeUrl" :src="qrCodeUrl" alt="QR Code Booking Ruangan"
+                    <img v-if="qrCodeUrl" :src="qrCodeUrl" alt="Kode QR Pemesanan Ruangan"
                         class="h-32 w-32 object-contain" />
                     <div v-else class="h-32 w-32 bg-slate-150 animate-pulse rounded-lg"></div>
                 </div>

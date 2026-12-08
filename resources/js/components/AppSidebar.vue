@@ -39,21 +39,21 @@ const pendingCount = computed(() => user.value?.pendingCount || 0);
 const userMenu: NavItem[] = [
     {
         isHeader: true,
-        title: 'Platform',
+        title: 'Menu Utama',
         href: '#',
     },
     {
-        title: 'Home',
+        title: 'Beranda',
         href: dashboard(),
         icon: Home,
     },
     {
         isHeader: true,
-        title: 'Booking',
+        title: 'Pemesanan',
         href: '#',
     },
     {
-        title: 'Booking Ruangan',
+        title: 'Pemesanan Ruangan',
         href: bookings.index(),
         icon: CalendarPlus,
     },
@@ -62,41 +62,41 @@ const userMenu: NavItem[] = [
 const adminMenu = computed<NavItem[]>(() => [
     {
         isHeader: true,
-        title: 'Platform',
+        title: 'Menu Utama',
         href: '#',
     },
     {
-        title: 'Dashboard',
+        title: 'Beranda',
         href: dashboard(),
         icon: LayoutGrid,
     },
     {
         isHeader: true,
-        title: 'Master Data',
+        title: 'Data Utama',
         href: '#',
     },
     {
-        title: 'Room',
+        title: 'Ruangan',
         href: admin.rooms.index(),
         icon: Building2,
     },
     {
-        title: 'User',
+        title: 'Pengguna',
         href: admin.users.index(),
         icon: Users,
     },
     {
-        title: 'Organization',
+        title: 'Organisasi',
         href: admin.organizations.index(),
         icon: Building,
     },
     {
         isHeader: true,
-        title: 'Booking',
+        title: 'Pemesanan',
         href: '#',
     },
     {
-        title: 'Booking Management',
+        title: 'Kelola Pemesanan',
         href: admin.bookings.index(),
         icon: ClipboardCheck,
         badge: pendingCount.value,
@@ -108,16 +108,16 @@ const adminMenu = computed<NavItem[]>(() => [
     },
     {
         isHeader: true,
-        title: 'Log System',
+        title: 'Sistem',
         href: '#',
     },
     {
-        title: 'Activity Log',
+        title: 'Riwayat Aktivitas',
         href: admin.logs.index(),
         icon: History,
     },
     // {
-    //     title: 'Display Ruangan',
+    //     title: 'Tampilan Ruangan',
     //     href: '/admin/display',
     //     icon: Monitor,
     // },

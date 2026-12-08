@@ -235,16 +235,16 @@ const confirmDelete = (user: UserItem) => {
     });
 };
 
-// Reset Password Prompt
+// Atur Ulang Kata Sandi Prompt
 const handleResetPassword = (user: UserItem) => {
     Swal.fire({
-        title: 'Reset Password',
+        title: 'Atur Ulang Kata Sandi',
         text: `Masukkan password baru untuk user "${user.name}"`,
         input: 'password',
         inputLabel: 'Password Baru',
         inputPlaceholder: 'Minimal 8 karakter',
         showCancelButton: true,
-        confirmButtonText: 'Reset',
+        confirmButtonText: 'Atur Ulang',
         cancelButtonText: 'Batal',
         confirmButtonColor: '#1e3a8a',
         cancelButtonColor: '#64748b',
@@ -335,7 +335,7 @@ const translateStatus = (status: string) => {
         case 'approved': return 'Disetujui';
         case 'rejected': return 'Ditolak';
         case 'cancelled': return 'Dibatalkan';
-        default: return 'Pending';
+        default: return 'Menunggu';
     }
 };
 
@@ -463,7 +463,7 @@ return dateStr;
                                     <div class="flex items-center gap-1">
                                         <Button variant="ghost" size="icon"
                                             class="h-8 w-8 cursor-pointer text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
-                                            title="Detail User" @click="openDetailModal(user)">
+                                            title="Detail Pengguna" @click="openDetailModal(user)">
                                             <Eye class="h-4 w-4" />
                                         </Button>
                                         <Button as-child variant="ghost" size="icon"
@@ -567,7 +567,7 @@ return dateStr;
                         <div class="flex items-center justify-between">
                             <h3 class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
                                 <Calendar class="h-4 w-4 text-slate-400" />
-                                Riwayat Booking Rapat
+                                Riwayat Pemesanan Rapat
                             </h3>
                             <Badge variant="outline"
                                 class="text-[10px] font-semibold border-slate-100 dark:border-slate-800">
@@ -579,7 +579,7 @@ return dateStr;
                         <div v-if="isBookingsLoading"
                             class="py-12 flex justify-center items-center text-slate-500 dark:text-slate-400">
                             <Loader2 class="h-6 w-6 animate-spin mr-2" />
-                            <span class="text-xs">Memuat riwayat booking...</span>
+                            <span class="text-xs">Memuat riwayat pemesanan...</span>
                         </div>
 
                         <!-- Empty Bookings -->
@@ -644,7 +644,7 @@ return dateStr;
                         class="text-xs gap-1.5 border-slate-200 dark:border-slate-800 cursor-pointer text-slate-700 hover:text-slate-905 dark:text-slate-300"
                         @click="handleResetPassword(activeUser)">
                         <KeyRound class="h-3.5 w-3.5 text-slate-400" />
-                        Reset Password
+                        Atur Ulang Kata Sandi
                     </Button>
                     <Button type="button"
                         class="bg-blue-900 hover:bg-blue-800 text-white text-xs cursor-pointer shadow-xs"

@@ -57,9 +57,9 @@ const props = defineProps<{
 
 // Breadcrumbs
 const breadcrumbs: BreadcrumbItem[] = [
-    { title: 'Admin Dashboard', href: '/dashboard' },
-    { title: 'Booking Management', href: '/admin/bookings' },
-    { title: 'Edit Booking', href: `/admin/bookings/${props.book.id}/edit` },
+    { title: 'Beranda Admin', href: '/dashboard' },
+    { title: 'Kelola Pemesanan', href: '/admin/bookings' },
+    { title: 'Ubah Pemesanan', href: `/admin/bookings/${props.book.id}/edit` },
 ];
 
 const roomOptions = computed(() => {
@@ -186,7 +186,7 @@ const submit = async () => {
 
 <template>
 
-    <Head title="Edit Booking Ruangan" />
+    <Head title="Ubah Pemesanan Ruangan" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="space-y-6 p-6">
@@ -200,7 +200,7 @@ const submit = async () => {
                 </Button>
                 <div>
                     <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                        Edit Booking Ruangan (Admin)
+                        Ubah Pemesanan Ruangan (Admin)
                     </h1>
                 </div>
             </div>
@@ -208,7 +208,7 @@ const submit = async () => {
             <!-- Form Card -->
             <Card class="border-slate-100 min-w-2xl dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
                 <CardHeader class="pb-4">
-                    <CardTitle class="text-base font-bold">Form Edit Booking Ruangan</CardTitle>
+                    <CardTitle class="text-base font-bold">Formulir Ubah Pemesanan Ruangan</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form @submit.prevent="submit" class="space-y-6">
@@ -302,7 +302,7 @@ const submit = async () => {
                             <div class="grid gap-2">
                                 <Label for="requester_id">Pemohon / PIC Rapat <span class="text-red-500">*</span></Label>
                                 <SearchableSelect v-model="form.requester_id" :options="userOptions"
-                                    placeholder="Pilih Pemohon..." search-placeholder="Cari nama user..."
+                                    placeholder="Pilih Pemohon..." search-placeholder="Cari nama pengguna..."
                                     :allow-clear="false" />
                                 <InputError :message="errors.requester_id" />
                             </div>

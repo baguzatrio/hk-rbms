@@ -254,7 +254,7 @@ const closeDetailModal = () => {
 
 const handleRoomApprove = (booking: any) => {
     Swal.fire({
-        title: 'Setujui Booking?',
+        title: 'Setujui Pemesanan?',
         text: `Apakah Anda yakin ingin menyetujui booking "${booking.title}"?`,
         icon: 'question',
         input: 'text',
@@ -299,7 +299,7 @@ const handleRoomApprove = (booking: any) => {
 
 const handleRoomReject = (booking: any) => {
     Swal.fire({
-        title: 'Tolak Booking?',
+        title: 'Tolak Pemesanan?',
         text: `Berikan alasan penolakan untuk booking "${booking.title}":`,
         icon: 'warning',
         input: 'textarea',
@@ -591,7 +591,7 @@ const formatDateDMY = (dateStr: string) => {
                         <!-- Empty Pending Bookings -->
                         <div v-else-if="pendingBookings.length === 0" class="py-12 text-center border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
                             <Calendar class="h-8 w-8 text-slate-300 mx-auto mb-2" />
-                            <p class="text-xs font-semibold text-slate-700 dark:text-slate-300">Tidak ada booking pending untuk ruangan ini</p>
+                            <p class="text-xs font-semibold text-slate-700 dark:text-slate-300">Tidak ada pemesanan menunggu untuk ruangan ini</p>
                             <p class="text-[11px] text-muted-foreground mt-0.5">Semua pemesanan ruangan ini telah diproses.</p>
                         </div>
 

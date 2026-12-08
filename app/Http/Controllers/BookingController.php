@@ -223,7 +223,7 @@ class BookingController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Booking berhasil diperbarui.',
+            'message' => 'Pemesanan berhasil diperbarui.',
             'data'    => $book,
         ], 200);
     }
@@ -235,7 +235,7 @@ class BookingController extends Controller
         
         if (!$book->isPending()) {
             return response()->json([
-                'message' => 'Booking sudah diproses, tidak bisa dibatalkan.',
+                'message' => 'Pemesanan sudah diproses, tidak bisa dibatalkan.',
             ], 422);
         }
 
@@ -245,21 +245,21 @@ class BookingController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Booking berhasil dibatalkan.',
+            'message' => 'Pemesanan berhasil dibatalkan.',
         ], 200);
     }
 
     public function checkIn(Book $book)
     {
         abort_if((int) $book->requester_id !== (int) Auth::id(), 403, 'Anda tidak memiliki akses untuk booking ini.');
-        abort_unless($book->isApproved(), 422, 'Hanya booking yang telah disetujui yang dapat check-in.');
-        abort_if($book->isCheckedIn(), 422, 'Anda sudah melakukan check-in untuk booking ini.');
-        abort_unless($book->canCheckIn(), 422, 'Check-in hanya dapat dilakukan mulai 15 menit sebelum jam rapat hingga jam selesai.');
+        abort_unless($book->isApproved(), 422, 'Hanya pemesanan yang telah disetujui yang dapat dikonfirmasi masuk.');
+        abort_if($book->isCheckedIn(), 422, 'Anda sudah melakukan konfirmasi masuk untuk pemesanan ini.');
+        abort_unless($book->canCheckIn(), 422, 'Konfirmasi masuk hanya dapat dilakukan mulai 15 menit sebelum jam rapat hingga jam selesai.');
 
         $book->update(['checked_in_at' => now()]);
 
         return response()->json([
-            'message' => "Check-in berhasil untuk '{$book->title}'. Selamat menggunakan ruangan.",
+            'message' => "Konfirmasi masuk berhasil untuk '{$book->title}'. Selamat menggunakan ruangan.",
             'data'    => [
                 'checked_in_at' => $book->checked_in_at?->toJSON(),
                 'can_check_out' => $book->canCheckOut(),
@@ -270,13 +270,13 @@ class BookingController extends Controller
     public function checkOut(Book $book)
     {
         abort_if((int) $book->requester_id !== (int) Auth::id(), 403, 'Anda tidak memiliki akses untuk booking ini.');
-        abort_unless($book->isCheckedIn(), 422, 'Anda belum melakukan check-in untuk booking ini.');
-        abort_if($book->isCheckedOut(), 422, 'Anda sudah melakukan check-out untuk booking ini.');
+        abort_unless($book->isCheckedIn(), 422, 'Anda belum melakukan konfirmasi masuk untuk pemesanan ini.');
+        abort_if($book->isCheckedOut(), 422, 'Anda sudah melakukan konfirmasi keluar untuk pemesanan ini.');
 
         $book->update(['checked_out_at' => now()]);
 
         return response()->json([
-            'message' => "Check-out berhasil untuk '{$book->title}'. Ruangan sudah dikembalikan.",
+            'message' => "Konfirmasi keluar berhasil untuk '{$book->title}'. Ruangan sudah dikembalikan.",
             'data'    => [
                 'checked_out_at' => $book->checked_out_at?->toJSON(),
             ],

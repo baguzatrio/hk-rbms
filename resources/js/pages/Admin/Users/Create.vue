@@ -117,7 +117,7 @@ const submit = async () => {
             <!-- Form Card -->
             <Card class="border-slate-100 min-w-2xl dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
                 <CardHeader class="pb-4">
-                    <CardTitle class="text-base font-bold">Form Tambah Data Pengguna Baru</CardTitle>
+                    <CardTitle class="text-base font-bold">Formulir Tambah Data Pengguna Baru</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form @submit.prevent="submit" class="space-y-6">
@@ -140,7 +140,7 @@ const submit = async () => {
 
                             <!-- Password -->
                             <div class="grid gap-2">
-                                <Label for="password">Kata Sandi (Password)</Label>
+                                <Label for="password">Kata Sandi</Label>
                                 <Input id="password" v-model="form.password" type="password" required
                                     placeholder="Minimal 8 karakter" class="w-full" />
                                 <InputError :message="errors.password" />
@@ -151,7 +151,7 @@ const submit = async () => {
                                 <Label for="role">Peran Akses (Role)</Label>
                                 <select id="role" v-model="form.role" required
                                     class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 font-semibold focus:outline-hidden focus:ring-1 focus:ring-blue-900 focus:border-blue-900 dark:focus:ring-blue-600 dark:focus:border-blue-600 cursor-pointer">
-                                    <option value="user">User</option>
+                                    <option value="user">Pengguna</option>
                                     <option value="admin">Administrator</option>
                                 </select>
                                 <InputError :message="errors.role" />

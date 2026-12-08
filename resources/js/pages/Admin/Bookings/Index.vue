@@ -89,7 +89,7 @@ const page = usePage();
 
 // Breadcrumbs
 const breadcrumbs: BreadcrumbItem[] = [
-    { title: 'Admin Dashboard', href: '/dashboard' },
+    { title: 'Beranda Admin', href: '/dashboard' },
     { title: 'Booking Management', href: '/admin/bookings' },
 ];
 
@@ -98,7 +98,7 @@ const isDetailModalOpen = ref(false);
 const isDetailLoading = ref(false);
 const activeBooking = ref<any>(null);
 
-// Tab state: 'approval' for pending, 'all' for all booking statuses
+// Tab state: 'approval' untuk menunggu, 'all' untuk semua status pemesanan
 const activeTab = ref<'approval' | 'all'>('approval');
 
 // Filters
@@ -274,7 +274,7 @@ const translateStatus = (status: string) => {
         case 'approved': return 'Disetujui';
         case 'rejected': return 'Ditolak';
         case 'cancelled': return 'Dibatalkan';
-        default: return 'Pending';
+        default: return 'Menunggu';
     }
 };
 
@@ -323,7 +323,7 @@ const closeDetailModal = () => {
 // Approve booking
 const handleApprove = (booking: BookingItem) => {
     Swal.fire({
-        title: 'Setujui Booking?',
+        title: 'Setujui Pemesanan?',
         text: `Apakah Anda yakin ingin menyetujui booking "${booking.title}"?`,
         icon: 'question',
         input: 'text',
@@ -369,8 +369,8 @@ const handleApprove = (booking: BookingItem) => {
 const handleEditClick = (booking: BookingItem) => {
     if (booking.status === 'approved') {
         Swal.fire({
-            title: 'Booking Telah Disetujui',
-            text: 'Booking ini sudah berstatus Approved. Apakah Anda yakin ingin mengubah data booking ini?',
+            title: 'Pemesanan Telah Disetujui',
+            text: 'Pemesanan ini sudah berstatus disetujui. Apakah Anda yakin ingin mengubah data pemesanan ini?',
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#1e3a8a',
@@ -584,7 +584,7 @@ const canShowCancel = (booking: BookingItem) => {
 </script>
 
 <template>
-    <Head title="Manajemen Booking Ruangan" />
+    <Head title="Manajemen Pemesanan Ruangan" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="space-y-6 p-6">
@@ -592,7 +592,7 @@ const canShowCancel = (booking: BookingItem) => {
             <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex flex-col md:flex-row md:items-center gap-4">
                     <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                        Manajemen Booking Ruangan
+                        Manajemen Pemesanan Ruangan
                     </h1>
                     <!-- Tab Toggle Switch (Approval vs All Bookings) -->
                     <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg self-start">
@@ -604,7 +604,7 @@ const canShowCancel = (booking: BookingItem) => {
                         <Button type="button" variant="ghost" size="sm" class="h-8 gap-1.5 px-3 text-xs cursor-pointer"
                             :class="activeTab === 'all' ? 'bg-white dark:bg-slate-900 shadow-xs text-blue-900 dark:text-blue-400 font-semibold' : 'text-slate-600 dark:text-slate-400'"
                             @click="activeTab = 'all'">
-                            Semua Booking
+                            Semua Pemesanan
                         </Button>
                     </div>
                 </div>
@@ -624,7 +624,7 @@ const canShowCancel = (booking: BookingItem) => {
                 class="p-3 bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/50 rounded-xl flex items-center justify-between shadow-xs animate-in slide-in-from-top-2">
                 <span class="text-xs font-semibold text-blue-900 dark:text-blue-300 flex items-center gap-2">
                     <span class="h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse"></span>
-                    {{ selectedIds.length }} Booking Pending dipilih
+                    {{ selectedIds.length }} Pemesanan menunggu dipilih
                 </span>
                 <div class="flex items-center gap-2">
                     <Button size="sm" class="bg-green-600 hover:bg-green-750 text-white text-xs gap-1 cursor-pointer"
@@ -653,7 +653,7 @@ const canShowCancel = (booking: BookingItem) => {
                             <select v-model="statusFilter"
                                 class="px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 font-semibold focus:outline-hidden focus:ring-1 focus:ring-blue-900 focus:border-blue-900 dark:focus:ring-blue-600 dark:focus:border-blue-600 transition-colors cursor-pointer">
                                 <option value="">Semua</option>
-                                <option value="pending">Pending</option>
+                                <option value="pending">Menunggu</option>
                                 <option value="approved">Disetujui</option>
                                 <option value="rejected">Ditolak</option>
                                 <option value="cancelled">Dibatalkan</option>
@@ -714,7 +714,7 @@ const canShowCancel = (booking: BookingItem) => {
                                 </th>
                                 <th class="p-4 w-12 font-semibold">No</th>
                                 <th class="p-4 w-16 font-semibold">Aksi</th>
-                                <th class="p-4 font-semibold">Acara / Meeting</th>
+                                <th class="p-4 font-semibold">Acara / Rapat</th>
                                 <th class="p-4 font-semibold">Ruangan</th>
                                 <th class="p-4 font-semibold">Pemohon</th>
                                 <th class="p-4 font-semibold">Tanggal & Waktu</th>
@@ -727,7 +727,7 @@ const canShowCancel = (booking: BookingItem) => {
                                 <td :colspan="activeTab === 'approval' ? 8 : 7" class="p-8 text-center text-slate-500 dark:text-slate-400">
                                     <div class="py-12 text-center">
                                         <Calendar class="h-8 w-8 text-slate-300 mx-auto mb-2" />
-                                        <p class="text-sm text-slate-700 dark:text-slate-300">Tidak ada booking ditemukan</p>
+                                        <p class="text-sm text-slate-700 dark:text-slate-300">Tidak ada pemesanan ditemukan</p>
                                         <p class="text-xs text-muted-foreground mt-1">Coba sesuaikan kata kunci pencarian atau filter.</p>
                                     </div>
                                 </td>
@@ -750,13 +750,13 @@ const canShowCancel = (booking: BookingItem) => {
                                         <!-- Detail Button -->
                                         <Button variant="ghost" size="icon"
                                             class="h-8 w-8 cursor-pointer text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
-                                            title="Detail Booking" @click="openDetailModal(booking.id)">
+                                            title="Detail Pemesanan" @click="openDetailModal(booking.id)">
                                             <Eye class="h-4 w-4" />
                                         </Button>
                                         <!-- Edit Button (Admin) -->
                                         <Button variant="ghost" size="icon"
                                             class="h-8 w-8 cursor-pointer text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-200"
-                                            title="Edit Booking" @click="handleEditClick(booking)">
+                                            title="Ubah Pemesanan" @click="handleEditClick(booking)">
                                             <Edit2 class="h-4 w-4" />
                                         </Button>
                                         <!-- Approve Button -->
@@ -824,7 +824,7 @@ const canShowCancel = (booking: BookingItem) => {
                     class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-950/40">
                     <div class="flex items-center gap-2">
                         <ClipboardList class="h-5 w-5 text-blue-900 dark:text-blue-400" />
-                        <h2 class="text-base font-bold text-slate-900 dark:text-white">Detail Informasi Booking (Admin)</h2>
+                        <h2 class="text-base font-bold text-slate-900 dark:text-white">Detail Informasi Pemesanan (Admin)</h2>
                     </div>
                     <Button variant="ghost" size="icon"
                         class="h-8 w-8 rounded-full cursor-pointer text-slate-400 hover:text-slate-955 dark:hover:text-white"
@@ -838,7 +838,7 @@ const canShowCancel = (booking: BookingItem) => {
                     <!-- Loading Spinner -->
                     <div v-if="isDetailLoading" class="py-16 flex flex-col justify-center items-center text-slate-500 dark:text-slate-400">
                         <Loader2 class="h-8 w-8 animate-spin text-blue-900 dark:text-blue-400 mb-2" />
-                        <span class="text-xs">Memuat detail booking...</span>
+                        <span class="text-xs">Memuat detail pemesanan...</span>
                     </div>
 
                     <!-- Booking Details -->
@@ -846,7 +846,7 @@ const canShowCancel = (booking: BookingItem) => {
                         <!-- Card Status -->
                         <div class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-950/30 border border-slate-100 dark:border-slate-800/80 rounded-xl">
                             <div class="space-y-1">
-                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Status Booking</span>
+                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Status Pemesanan</span>
                                 <div class="pt-0.5">
                                     <Badge :class="getStatusBadge(activeBooking.status)" class="text-xs px-2.5 py-0.5 border font-bold capitalize">
                                         {{ translateStatus(activeBooking.status) }}

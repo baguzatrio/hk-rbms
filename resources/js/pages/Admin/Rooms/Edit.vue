@@ -113,12 +113,12 @@ const submit = async () => {
             <!-- Form Card -->
             <Card class="border-slate-100 min-w-2xl dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
                 <CardHeader class="pb-4">
-                    <CardTitle class="text-base font-bold">Form Edit Data Ruangan</CardTitle>
+                    <CardTitle class="text-base font-bold">Formulir Ubah Data Ruangan</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form @submit.prevent="submit" class="space-y-6">
                         <div class="grid gap-6 md:grid-cols-2">
-                            <!-- Room Name -->
+                            <!-- Nama Ruangan -->
                             <div class="grid gap-2">
                                 <Label for="name">Nama Ruangan</Label>
                                 <Input id="name" v-model="form.name" type="text" required placeholder="Nama..."

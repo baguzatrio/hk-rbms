@@ -30,7 +30,7 @@ const showAvatar = computed(
         <span class="truncate font-medium text-sidebar-foreground">{{ user.name }}</span>
         <span class="truncate text-xs text-sidebar-foreground/70 capitalize">
             {{ user.organization?.shortname ?? '-' }} &bull; 
-            <span :class="user.role === 'admin' ? 'text-blue-200' : 'text-emerald-300'" class="font-medium">{{ user.role }}</span>
+            <span :class="user.role === 'admin' ? 'text-blue-200' : 'text-emerald-300'" class="font-medium">{{ user.role === 'admin' ? 'Administrator' : 'Pengguna' }}</span>
         </span>
     </div>
 </template>

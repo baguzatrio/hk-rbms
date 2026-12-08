@@ -9,7 +9,7 @@ import type { BreadcrumbItem } from '@/types';
 
 const breadcrumbItems: BreadcrumbItem[] = [
     {
-        title: 'Appearance settings',
+        title: 'Pengaturan tampilan',
         href: edit(),
     },
 ];
@@ -17,16 +17,16 @@ const breadcrumbItems: BreadcrumbItem[] = [
 
 <template>
     <AppLayout :breadcrumbs="breadcrumbItems">
-        <Head title="Appearance settings" />
+        <Head title="Pengaturan Tampilan" />
 
-        <h1 class="sr-only">Appearance settings</h1>
+        <h1 class="sr-only">Pengaturan tampilan</h1>
 
         <SettingsLayout>
             <div class="space-y-6">
                 <Heading
                     variant="small"
-                    title="Appearance settings"
-                    description="Update your account's appearance settings"
+                    title="Pengaturan tampilan"
+                    description="Sesuaikan tampilan aplikasi sesuai preferensi Anda"
                 />
                 <AppearanceTabs />
             </div>

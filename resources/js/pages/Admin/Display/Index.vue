@@ -18,8 +18,8 @@ const props = defineProps<{
 }>();
 
 const breadcrumbs: BreadcrumbItem[] = [
-    { title: 'Admin Dashboard', href: '/dashboard' },
-    { title: 'Display Ruangan', href: '/admin/display' },
+    { title: 'Beranda Admin', href: '/dashboard' },
+    { title: 'Tampilan Ruangan', href: '/admin/display' },
 ];
 
 // Sort floors numerically
@@ -29,7 +29,7 @@ const sortedFloors = Object.keys(props.roomsGroupedByFloor).sort((a, b) => {
 </script>
 
 <template>
-    <Head title="Display Ruangan - Admin" />
+    <Head title="Tampilan Ruangan - Admin" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="space-y-6 p-6 max-w-7xl mx-auto">

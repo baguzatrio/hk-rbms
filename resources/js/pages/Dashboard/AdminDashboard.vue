@@ -63,7 +63,7 @@ const props = defineProps<{
 }>();
 
 const breadcrumbs = [
-    { title: 'Admin Dashboard', href: '/dashboard' }
+    { title: 'Beranda Admin', href: '/dashboard' }
 ];
 
 // Reactive local copy of stats for polling
@@ -137,7 +137,7 @@ const formatDateDMY = (dateStr: string) => {
 
 <template>
 
-    <Head title="Admin Dashboard" />
+    <Head title="Beranda Admin" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="space-y-6 p-6">
@@ -254,7 +254,7 @@ const formatDateDMY = (dateStr: string) => {
                         <table class="w-full text-left border-collapse text-sm">
                             <thead>
                                 <tr class="border-b border-slate-100 dark:border-slate-800 text-muted-foreground">
-                                    <th class="pb-3 font-semibold">Acara / Meeting</th>
+                                    <th class="pb-3 font-semibold">Acara / Rapat</th>
                                     <th class="pb-3 font-semibold">Ruangan</th>
                                     <th class="pb-3 font-semibold">Pemohon</th>
                                     <th class="pb-3 font-semibold">Tanggal & Waktu</th>

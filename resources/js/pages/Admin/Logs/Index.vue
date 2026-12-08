@@ -69,8 +69,8 @@ const props = defineProps<{
 }>();
 
 const breadcrumbs: BreadcrumbItem[] = [
-    { title: 'Admin Dashboard', href: '/dashboard' },
-    { title: 'Log Aktivitas', href: '/admin/logs' },
+    { title: 'Beranda Admin', href: '/dashboard' },
+    { title: 'Riwayat Aktivitas', href: '/admin/logs' },
 ];
 
 // Filters State
@@ -248,7 +248,7 @@ const translateAction = (action: string) => {
         'user': 'Modul Pengguna',
         'organization': 'Modul Organisasi',
         'book': 'Modul Booking',
-        'create booking': 'Buat Booking',
+        'create booking': 'Buat Pemesanan',
         'cancel booking': 'Batal Booking (User)',
         'approve booking': 'Approve Booking',
         'reject booking': 'Reject Booking',
@@ -257,10 +257,10 @@ const translateAction = (action: string) => {
         'create room': 'Tambah Ruangan',
         'update room': 'Edit Ruangan',
         'delete room': 'Hapus Ruangan',
-        'create user': 'Tambah User',
-        'update user': 'Edit User',
+        'create user': 'Tambah Pengguna',
+        'update user': 'Ubah Pengguna',
         'delete user': 'Hapus User',
-        'reset password': 'Reset Password',
+        'reset password': 'Atur Ulang Password',
         'create organization': 'Tambah Organisasi',
         'update organization': 'Edit Organisasi',
         'delete organization': 'Hapus Organisasi',
@@ -473,11 +473,11 @@ const formatFieldLabel = (field: string): string => {
 
                     <!-- Status Selector -->
                     <div class="space-y-1.5">
-                        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Status Booking</label>
+                        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Status Pemesanan</label>
                         <select v-model="statusFilter"
                             class="w-full px-3 py-1.5 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 focus:outline-hidden focus:ring-1 focus:ring-blue-900 dark:focus:ring-blue-600 cursor-pointer">
                             <option value="all">Semua Status</option>
-                            <option value="pending">Pending</option>
+                            <option value="pending">Menunggu</option>
                             <option value="approved">Disetujui</option>
                             <option value="rejected">Ditolak</option>
                             <option value="cancelled">Dibatalkan</option>
@@ -656,13 +656,13 @@ const formatFieldLabel = (field: string): string => {
                             </span>
                         </div>
                         <div class="flex justify-between">
-                            <span class="text-slate-400 font-semibold">Filter Modul:</span>
+                            <span class="text-slate-400 font-semibold">Saring Modul:</span>
                             <span class="text-slate-700 dark:text-slate-300 font-bold">
                                 {{ modulFilter === 'all' ? 'Semua Modul' : translateAction(modulFilter) }}
                             </span>
                         </div>
                         <div class="flex justify-between">
-                            <span class="text-slate-400 font-semibold">Status Booking:</span>
+                            <span class="text-slate-400 font-semibold">Status Pemesanan:</span>
                             <span class="text-slate-700 dark:text-slate-300 font-bold">
                                 {{ statusFilter === 'all' ? 'Semua Status' : statusFilter }}
                             </span>

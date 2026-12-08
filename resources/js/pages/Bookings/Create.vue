@@ -42,9 +42,9 @@ const props = defineProps<{
 
 // Breadcrumbs
 const breadcrumbs: BreadcrumbItem[] = [
-    { title: 'Dashboard', href: '/dashboard' },
-    { title: 'Booking Ruangan', href: '/bookings' },
-    { title: 'Buat Booking', href: '/bookings/create' },
+    { title: 'Beranda', href: '/dashboard' },
+    { title: 'Pemesanan Ruangan', href: '/bookings' },
+    { title: 'Buat Pemesanan', href: '/bookings/create' },
 ];
 
 // Helper to get local date string in YYYY-MM-DD format
@@ -206,7 +206,7 @@ const submit = async () => {
 
 <template>
 
-    <Head title="Request Booking Ruangan" />
+    <Head title="Permintaan Pemesanan Ruangan" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="space-y-6 p-6">
@@ -220,7 +220,7 @@ const submit = async () => {
                 </Button>
                 <div>
                     <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                        Request Booking Ruangan Baru
+                        Permintaan Pemesanan Ruangan Baru
                     </h1>
                 </div>
             </div>
@@ -228,7 +228,7 @@ const submit = async () => {
             <!-- Form Card -->
             <Card class="border-slate-100 min-w-2xl dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
                 <CardHeader class="pb-4">
-                    <CardTitle class="text-base font-bold">Form Request Booking Ruangan</CardTitle>
+                    <CardTitle class="text-base font-bold">Form Permintaan Pemesanan Ruangan</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form @submit.prevent="submit" class="space-y-6">
@@ -322,7 +322,7 @@ const submit = async () => {
                             <div class="grid gap-2 md:col-span-2">
                                 <Label for="requester_id">Pemohon / PIC Rapat <span class="text-red-500">*</span></Label>
                                 <SearchableSelect v-model="form.requester_id" :options="userOptions"
-                                    placeholder="Pilih Pemohon..." search-placeholder="Cari nama user..."
+                                    placeholder="Pilih Pemohon..." search-placeholder="Cari nama pengguna..."
                                     :allow-clear="false" />
                                 <InputError :message="errors.requester_id" />
                             </div>

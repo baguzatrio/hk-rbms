@@ -69,13 +69,13 @@ const page = usePage();
 
 // Breadcrumbs
 const breadcrumbs: BreadcrumbItem[] = [
-    { title: 'Dashboard', href: '/dashboard' },
-    { title: 'Booking Ruangan', href: '/bookings' },
+    { title: 'Beranda', href: '/dashboard' },
+    { title: 'Pemesanan Ruangan', href: '/bookings' },
 ];
 
 // State variables
 const isDetailModalOpen = ref(false);
-const isDetailLoading = ref(false);
+const isDetailMemuat = ref(false);
 const activeBooking = ref<any>(null);
 
 const bookingsData = ref<PaginatedBookings>({
@@ -87,10 +87,10 @@ const bookingsData = ref<PaginatedBookings>({
     total: props.bookings?.total || 0,
 });
 
-const isLoading = ref(false);
+const isMemuat = ref(false);
 
 const fetchBookings = async (pageNumber = 1) => {
-    isLoading.value = true;
+    isMemuat.value = true;
 
     try {
         const response = await axios.get('/api/bookings', {
@@ -103,7 +103,7 @@ const fetchBookings = async (pageNumber = 1) => {
     } catch (err) {
         console.error('Error fetching bookings:', err);
     } finally {
-        isLoading.value = false;
+        isMemuat.value = false;
     }
 };
 
@@ -152,11 +152,11 @@ watch(() => page.props.flash, checkFlashMessages, { deep: true });
 
 // Pagination label helper
 const cleanLabel = (label: string) => {
-    if (label.includes('Previous') || label.includes('Sebelumnya') || label.toLowerCase().includes('prev')) {
+    if (label.includes('Previous') || label.includes('Previous') || label.toLowerCase().includes('prev')) {
         return '&laquo;';
     }
 
-    if (label.includes('Next') || label.includes('Berikutnya') || label.toLowerCase().includes('next')) {
+    if (label.includes('Next') || label.includes('Next') || label.toLowerCase().includes('next')) {
         return '&raquo;';
     }
 
@@ -182,7 +182,7 @@ const translateStatus = (status: string) => {
         case 'approved': return 'Disetujui';
         case 'rejected': return 'Ditolak';
         case 'cancelled': return 'Dibatalkan';
-        default: return 'Pending';
+        default: return 'Menunggu';
     }
 };
 
@@ -223,7 +223,7 @@ const formatDateTime = (value?: string | null) => {
 // Modal functions
 const openDetailModal = async (id: number) => {
     isDetailModalOpen.value = true;
-    isDetailLoading.value = true;
+    isDetailMemuat.value = true;
     activeBooking.value = null;
 
     try {
@@ -233,7 +233,7 @@ const openDetailModal = async (id: number) => {
     } catch (err) {
         console.error('Error fetching booking detail:', err);
     } finally {
-        isDetailLoading.value = false;
+        isDetailMemuat.value = false;
     }
 };
 
@@ -287,13 +287,13 @@ const confirmCancel = (booking: BookingItem) => {
 // Check-in / Check-out
 const confirmCheckIn = (booking: BookingItem) => {
     Swal.fire({
-        title: 'Check-in Ruangan?',
+        title: 'Konfirmasi Masuk Ruangan?',
         text: `Konfirmasi bahwa Anda akan mulai menggunakan ruangan "${booking.room.name}" untuk "${booking.title}".`,
         icon: 'question',
         showCancelButton: true,
         confirmButtonColor: '#1e3a8a',
         cancelButtonColor: '#64748b',
-        confirmButtonText: 'Ya, Check-in',
+        confirmButtonText: 'Ya, Masuk Ruangan',
         cancelButtonText: 'Batal',
         background: document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff',
         color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
@@ -303,7 +303,7 @@ const confirmCheckIn = (booking: BookingItem) => {
                 const response = await axios.post(`/api/bookings/${booking.id}/check-in`);
 
                 Swal.fire({
-                    title: 'Check-in Berhasil!',
+                    title: 'Berhasil Masuk Ruangan!',
                     text: response.data.message,
                     icon: 'success',
                     confirmButtonColor: '#1e3a8a',
@@ -318,8 +318,8 @@ const confirmCheckIn = (booking: BookingItem) => {
                 }
             } catch (err: any) {
                 Swal.fire({
-                    title: 'Gagal Check-in!',
-                    text: err.response?.data?.message || 'Terjadi kesalahan saat melakukan check-in.',
+                    title: 'Gagal Masuk Ruangan!',
+                    text: err.response?.data?.message || 'Terjadi kesalahan saat melakukan konfirmasi masuk.',
                     icon: 'error',
                     confirmButtonColor: '#1e3a8a',
                     background: document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff',
@@ -332,13 +332,13 @@ const confirmCheckIn = (booking: BookingItem) => {
 
 const confirmCheckOut = (booking: BookingItem) => {
     Swal.fire({
-        title: 'Check-out Ruangan?',
+        title: 'Konfirmasi Keluar Ruangan?',
         text: `Konfirmasi bahwa rapat "${booking.title}" telah selesai dan Anda mengembalikan ruangan "${booking.room.name}".`,
         icon: 'question',
         showCancelButton: true,
         confirmButtonColor: '#1e3a8a',
         cancelButtonColor: '#64748b',
-        confirmButtonText: 'Ya, Check-out',
+        confirmButtonText: 'Ya, Keluar Ruangan',
         cancelButtonText: 'Batal',
         background: document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff',
         color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
@@ -348,7 +348,7 @@ const confirmCheckOut = (booking: BookingItem) => {
                 const response = await axios.post(`/api/bookings/${booking.id}/check-out`);
 
                 Swal.fire({
-                    title: 'Check-out Berhasil!',
+                    title: 'Berhasil Keluar Ruangan!',
                     text: response.data.message,
                     icon: 'success',
                     confirmButtonColor: '#1e3a8a',
@@ -363,8 +363,8 @@ const confirmCheckOut = (booking: BookingItem) => {
                 }
             } catch (err: any) {
                 Swal.fire({
-                    title: 'Gagal Check-out!',
-                    text: err.response?.data?.message || 'Terjadi kesalahan saat melakukan check-out.',
+                    title: 'Gagal Keluar Ruangan!',
+                    text: err.response?.data?.message || 'Terjadi kesalahan saat melakukan konfirmasi keluar.',
                     icon: 'error',
                     confirmButtonColor: '#1e3a8a',
                     background: document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff',
@@ -377,7 +377,7 @@ const confirmCheckOut = (booking: BookingItem) => {
 </script>
 
 <template>
-    <Head title="Booking Ruangan Saya" />
+    <Head title="Pemesanan Ruangan Saya" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="space-y-6 p-6">
@@ -385,7 +385,7 @@ const confirmCheckOut = (booking: BookingItem) => {
             <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                        Booking Ruangan Saya
+                        Pemesanan Ruangan Saya
                     </h1>
                     <p class="text-sm text-muted-foreground mt-1">
                         Pantau status pengajuan booking ruang rapat Anda dan lakukan pembatalan mandiri.
@@ -395,7 +395,7 @@ const confirmCheckOut = (booking: BookingItem) => {
                     class="bg-blue-900 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700 text-white gap-2 shadow-xs cursor-pointer">
                     <Link href="/bookings/create">
                         <CalendarPlus class="h-4 w-4" />
-                        Buat Booking
+                        Buat Pemesanan
                     </Link>
                 </Button>
             </div>
@@ -424,7 +424,7 @@ const confirmCheckOut = (booking: BookingItem) => {
                                 class="border-b border-slate-100 dark:border-slate-800 text-slate-500 bg-slate-50/50 dark:bg-slate-900/40 text-xs font-semibold uppercase tracking-wider">
                                 <th class="p-4 w-12 font-semibold">No</th>
                                 <th class="p-4 w-28 font-semibold">Aksi</th>
-                                <th class="p-4 font-semibold">Acara / Meeting</th>
+                                <th class="p-4 font-semibold">Acara / Rapat</th>
                                 <th class="p-4 font-semibold">Ruang Rapat</th>
                                 <th class="p-4 font-semibold">Tanggal & Waktu</th>
                                 <th class="p-4 font-semibold">Status</th>
@@ -436,7 +436,7 @@ const confirmCheckOut = (booking: BookingItem) => {
                                 <td colspan="6" class="p-8 text-center text-slate-500 dark:text-slate-400">
                                     <div class="py-12 text-center">
                                         <Calendar class="h-8 w-8 text-slate-300 mx-auto mb-2" />
-                                        <p class="text-sm text-slate-700 dark:text-slate-300">Belum ada data booking</p>
+                                        <p class="text-sm text-slate-700 dark:text-slate-300">Belum ada data pemesanan</p>
                                         <p class="text-xs text-muted-foreground mt-1">Klik tombol di kanan atas untuk memesan ruangan.</p>
                                     </div>
                                 </td>
@@ -451,31 +451,31 @@ const confirmCheckOut = (booking: BookingItem) => {
                                     <div class="flex flex-wrap items-center gap-1">
                                         <Button variant="ghost" size="icon"
                                             class="h-8 w-8 cursor-pointer text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
-                                            title="Detail Booking" @click="openDetailModal(booking.id)">
+                                            title="Detail Pemesanan" @click="openDetailModal(booking.id)">
                                             <Eye class="h-4 w-4" />
                                         </Button>
                                         <Button v-if="booking.status === 'pending'" variant="ghost" size="icon"
                                             class="h-8 w-8 cursor-pointer text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-200"
-                                            title="Edit Booking" as-child>
+                                            title="Ubah Pemesanan" as-child>
                                             <Link :href="`/bookings/${booking.id}/edit`">
                                                 <Edit2 class="h-4 w-4" />
                                             </Link>
                                         </Button>
                                         <Button v-if="booking.can_cancel" variant="ghost" size="icon"
                                             class="h-8 w-8 cursor-pointer text-red-600 hover:text-red-905 dark:text-red-400 dark:hover:text-red-200"
-                                            title="Batalkan Booking"
+                                            title="Batalkan Pemesanan"
                                             @click="confirmCancel(booking)">
                                             <Trash2 class="h-4 w-4" />
                                         </Button>
                                         <Button v-if="booking.can_check_in" variant="ghost" size="icon"
                                             class="h-8 w-8 cursor-pointer text-emerald-600 hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-200"
-                                            title="Check-in Ruangan"
+                                            title="Konfirmasi Masuk Ruangan"
                                             @click="confirmCheckIn(booking)">
                                             <LogIn class="h-4 w-4" />
                                         </Button>
                                         <Button v-if="booking.can_check_out" variant="ghost" size="icon"
                                             class="h-8 w-8 cursor-pointer text-amber-600 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-200"
-                                            title="Check-out Ruangan"
+                                            title="Konfirmasi Keluar Ruangan"
                                             @click="confirmCheckOut(booking)">
                                             <LogOut class="h-4 w-4" />
                                         </Button>
@@ -504,10 +504,10 @@ const confirmCheckOut = (booking: BookingItem) => {
                                             {{ translateStatus(booking.status) }}
                                         </Badge>
                                         <span v-if="booking.checked_out_at" class="text-[10px] font-medium text-slate-500">
-                                            Check-out {{ formatDateTime(booking.checked_out_at) }}
+                                            Keluar Ruangan {{ formatDateTime(booking.checked_out_at) }}
                                         </span>
                                         <span v-else-if="booking.checked_in_at" class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
-                                            Check-in {{ formatDateTime(booking.checked_in_at) }}
+                                            Masuk Ruangan {{ formatDateTime(booking.checked_in_at) }}
                                         </span>
                                     </div>
                                 </td>
@@ -518,7 +518,7 @@ const confirmCheckOut = (booking: BookingItem) => {
             </div>
         </div>
 
-        <!-- Detail Booking Modal Popup -->
+        <!-- Detail Pemesanan Modal Popup -->
         <div v-if="isDetailModalOpen"
             class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs transition-opacity duration-200 animate-in fade-in-0">
             <div
@@ -528,7 +528,7 @@ const confirmCheckOut = (booking: BookingItem) => {
                     class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-950/40">
                     <div class="flex items-center gap-2">
                         <ClipboardList class="h-5 w-5 text-blue-900 dark:text-blue-400" />
-                        <h2 class="text-base font-bold text-slate-900 dark:text-white">Detail Informasi Booking</h2>
+                        <h2 class="text-base font-bold text-slate-900 dark:text-white">Detail Informasi Pemesanan</h2>
                     </div>
                     <Button variant="ghost" size="icon"
                         class="h-8 w-8 rounded-full cursor-pointer text-slate-400 hover:text-slate-950 dark:hover:text-white"
@@ -539,10 +539,10 @@ const confirmCheckOut = (booking: BookingItem) => {
 
                 <!-- Modal Body (Scrollable) -->
                 <div class="p-6 overflow-y-auto space-y-6 text-sm">
-                    <!-- Loading Spinner -->
-                    <div v-if="isDetailLoading" class="py-16 flex flex-col justify-center items-center text-slate-500 dark:text-slate-400">
+                    <!-- Memuat Spinner -->
+                    <div v-if="isDetailMemuat" class="py-16 flex flex-col justify-center items-center text-slate-500 dark:text-slate-400">
                         <Loader2 class="h-8 w-8 animate-spin text-blue-900 dark:text-blue-400 mb-2" />
-                        <span class="text-xs">Memuat detail booking...</span>
+                        <span class="text-xs">Memuat detail pemesanan...</span>
                     </div>
 
                     <!-- Booking Details -->
@@ -550,7 +550,7 @@ const confirmCheckOut = (booking: BookingItem) => {
                         <!-- Card Status -->
                         <div class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-950/30 border border-slate-100 dark:border-slate-800/80 rounded-xl">
                             <div class="space-y-1">
-                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Status Booking</span>
+                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Status Pemesanan</span>
                                 <div class="pt-0.5">
                                     <Badge :class="getStatusBadge(activeBooking.status)" class="text-xs px-2.5 py-0.5 border font-bold capitalize">
                                         {{ translateStatus(activeBooking.status) }}
@@ -602,7 +602,7 @@ const confirmCheckOut = (booking: BookingItem) => {
                             <div class="space-y-1">
                                 <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider flex items-center gap-1">
                                     <LogIn class="h-3.5 w-3.5" />
-                                    Waktu Check-in
+                                    Waktu Masuk
                                 </span>
                                 <p class="font-semibold text-slate-800 dark:text-slate-200">
                                     {{ formatDateTime(activeBooking.checked_in_at) }}
@@ -611,7 +611,7 @@ const confirmCheckOut = (booking: BookingItem) => {
                             <div class="space-y-1">
                                 <span class="text-xs font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wider flex items-center gap-1">
                                     <LogOut class="h-3.5 w-3.5" />
-                                    Waktu Check-out
+                                    Waktu Keluar
                                 </span>
                                 <p class="font-semibold text-slate-800 dark:text-slate-200">
                                     {{ activeBooking.checked_out_at ? formatDateTime(activeBooking.checked_out_at) : 'Belum check-out' }}
@@ -656,13 +656,13 @@ const confirmCheckOut = (booking: BookingItem) => {
                             class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs cursor-pointer shadow-xs gap-1.5"
                             @click="confirmCheckIn(activeBooking)">
                             <LogIn class="h-3.5 w-3.5" />
-                            Check-in
+                            Masuk Ruangan
                         </Button>
                         <Button v-if="activeBooking?.can_check_out" type="button"
                             class="bg-amber-600 hover:bg-amber-700 text-white text-xs cursor-pointer shadow-xs gap-1.5"
                             @click="confirmCheckOut(activeBooking)">
                             <LogOut class="h-3.5 w-3.5" />
-                            Check-out
+                            Keluar Ruangan
                         </Button>
                     </div>
                     <Button type="button"

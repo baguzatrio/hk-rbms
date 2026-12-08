@@ -77,7 +77,7 @@ class BookingController extends Controller
 
     public function approve(Request $request, Book $book)
     {
-        abort_if(!$book->isPending(), 422, 'Booking sudah diproses.');
+        abort_if(!$book->isPending(), 422, 'Pemesanan sudah diproses.');
 
         // Cek konflik jadwal
         if (Book::hasConflict(
@@ -112,7 +112,7 @@ class BookingController extends Controller
     public function reject(Request $request, Book $book)
     {
         // Izinkan pembatalan jika statusnya pending atau approved
-        abort_if(!in_array($book->status, ['pending', 'approved']), 422, 'Booking tidak dapat diproses.');
+        abort_if(!in_array($book->status, ['pending', 'approved']), 422, 'Pemesanan tidak dapat diproses.');
 
         $request->validate(['remarks' => 'required|string|max:500']);
         $originalStatus = $book->status;
@@ -330,7 +330,7 @@ class BookingController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Booking ruangan berhasil dibuat dan disetujui otomatis.',
+            'message' => 'Pemesanan ruangan berhasil dibuat dan disetujui otomatis.',
             'data' => $book,
         ], 201);
     }
@@ -425,7 +425,7 @@ class BookingController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Booking berhasil diperbarui.',
+            'message' => 'Pemesanan berhasil diperbarui.',
             'data'    => $book,
         ], 200);
     }

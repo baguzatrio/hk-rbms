@@ -89,20 +89,20 @@ const user = computed(() => page.props.auth.user);
 const isAdmin = computed(() => (user.value as any)?.role === 'admin');
 
 const breadcrumbs = [
-    { title: 'Dashboard', href: '/dashboard' }
+    { title: 'Beranda', href: '/dashboard' }
 ];
 
 // Status Helpers for My Bookings History
 const getStatusBadge = (status: string) => {
     switch (status) {
         case 'approved':
-            return { variant: 'default' as const, label: 'Approved', class: 'bg-green-100 text-green-800 border-green-200 dark:bg-green-900/30 dark:text-green-400 dark:border-green-800' };
+            return { variant: 'default' as const, label: 'Disetujui', class: 'bg-green-100 text-green-800 border-green-200 dark:bg-green-900/30 dark:text-green-400 dark:border-green-800' };
         case 'rejected':
-            return { variant: 'destructive' as const, label: 'Rejected', class: '' };
+            return { variant: 'destructive' as const, label: 'Ditolak', class: '' };
         case 'cancelled':
-            return { variant: 'outline' as const, label: 'Cancelled', class: 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-400' };
+            return { variant: 'outline' as const, label: 'Dibatalkan', class: 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-400' };
         default:
-            return { variant: 'secondary' as const, label: 'Pending', class: 'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-900/30 dark:text-amber-400 dark:border-amber-800' };
+            return { variant: 'secondary' as const, label: 'Menunggu', class: 'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-900/30 dark:text-amber-400 dark:border-amber-800' };
     }
 };
 
@@ -143,13 +143,13 @@ const reloadDashboardBookings = () => {
 
 const confirmCheckIn = (booking: Booking) => {
     Swal.fire({
-        title: 'Check-in Ruangan?',
+        title: 'Konfirmasi Masuk Ruangan?',
         text: `Konfirmasi bahwa Anda akan mulai menggunakan ruangan "${booking.room.name}" untuk "${booking.title}".`,
         icon: 'question',
         showCancelButton: true,
         confirmButtonColor: '#1e3a8a',
         cancelButtonColor: '#64748b',
-        confirmButtonText: 'Ya, Check-in',
+        confirmButtonText: 'Ya, Masuk Ruangan',
         cancelButtonText: 'Batal',
         background: document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff',
         color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
@@ -159,7 +159,7 @@ const confirmCheckIn = (booking: Booking) => {
                 const response = await axios.post(`/api/bookings/${booking.id}/check-in`);
 
                 Swal.fire({
-                    title: 'Check-in Berhasil!',
+                    title: 'Berhasil Masuk Ruangan!',
                     text: response.data.message,
                     icon: 'success',
                     confirmButtonColor: '#1e3a8a',
@@ -170,7 +170,7 @@ const confirmCheckIn = (booking: Booking) => {
                 reloadDashboardBookings();
             } catch (err: any) {
                 Swal.fire({
-                    title: 'Gagal Check-in!',
+                    title: 'Gagal Masuk Ruangan!',
                     text: err.response?.data?.message || 'Terjadi kesalahan saat melakukan check-in.',
                     icon: 'error',
                     confirmButtonColor: '#1e3a8a',
@@ -184,13 +184,13 @@ const confirmCheckIn = (booking: Booking) => {
 
 const confirmCheckOut = (booking: Booking) => {
     Swal.fire({
-        title: 'Check-out Ruangan?',
+        title: 'Konfirmasi Keluar Ruangan?',
         text: `Konfirmasi bahwa rapat "${booking.title}" telah selesai dan Anda mengembalikan ruangan "${booking.room.name}".`,
         icon: 'question',
         showCancelButton: true,
         confirmButtonColor: '#1e3a8a',
         cancelButtonColor: '#64748b',
-        confirmButtonText: 'Ya, Check-out',
+        confirmButtonText: 'Ya, Keluar Ruangan',
         cancelButtonText: 'Batal',
         background: document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff',
         color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
@@ -200,7 +200,7 @@ const confirmCheckOut = (booking: Booking) => {
                 const response = await axios.post(`/api/bookings/${booking.id}/check-out`);
 
                 Swal.fire({
-                    title: 'Check-out Berhasil!',
+                    title: 'Berhasil Keluar Ruangan!',
                     text: response.data.message,
                     icon: 'success',
                     confirmButtonColor: '#1e3a8a',
@@ -211,7 +211,7 @@ const confirmCheckOut = (booking: Booking) => {
                 reloadDashboardBookings();
             } catch (err: any) {
                 Swal.fire({
-                    title: 'Gagal Check-out!',
+                    title: 'Gagal Keluar Ruangan!',
                     text: err.response?.data?.message || 'Terjadi kesalahan saat melakukan check-out.',
                     icon: 'error',
                     confirmButtonColor: '#1e3a8a',
@@ -226,7 +226,7 @@ const confirmCheckOut = (booking: Booking) => {
 // ───────── Calendar / Schedule Section States & Logic ─────────
 const currentDate = ref<Date>(new Date());
 const agendaTab = ref<'today' | 'upcoming'>('today');
-const currentUpcomingPage = ref(1);
+const currentMendatangPage = ref(1);
 const upcomingPageSize = 10;
 const isRoomDropdownOpen = ref(false);
 const searchQuery = ref('');
@@ -423,7 +423,7 @@ const daysInMonth = computed(() => {
     return days;
 });
 
-const todayMeetings = computed(() => {
+const todayRapats = computed(() => {
     const todayStr = formatDateString(new Date());
     return props.bookings
         .filter(b => {
@@ -434,7 +434,7 @@ const todayMeetings = computed(() => {
         .sort((a, b) => a.start_hour.localeCompare(b.start_hour));
 });
 
-const upcomingMeetings = computed(() => {
+const upcomingRapats = computed(() => {
     const todayStr = formatDateString(new Date());
     return props.bookings
         .filter(b => {
@@ -448,36 +448,36 @@ const upcomingMeetings = computed(() => {
         });
 });
 
-const totalUpcomingPages = computed(() => {
-    return Math.max(1, Math.ceil(upcomingMeetings.value.length / upcomingPageSize));
+const totalMendatangPages = computed(() => {
+    return Math.max(1, Math.ceil(upcomingRapats.value.length / upcomingPageSize));
 });
 
-const paginatedUpcomingMeetings = computed(() => {
-    const start = (currentUpcomingPage.value - 1) * upcomingPageSize;
-    return upcomingMeetings.value.slice(start, start + upcomingPageSize);
+const paginatedMendatangRapats = computed(() => {
+    const start = (currentMendatangPage.value - 1) * upcomingPageSize;
+    return upcomingRapats.value.slice(start, start + upcomingPageSize);
 });
 
-const prevUpcomingPage = () => {
-    if (currentUpcomingPage.value > 1) {
-        currentUpcomingPage.value--;
+const prevMendatangPage = () => {
+    if (currentMendatangPage.value > 1) {
+        currentMendatangPage.value--;
     }
 };
 
-const nextUpcomingPage = () => {
-    if (currentUpcomingPage.value < totalUpcomingPages.value) {
-        currentUpcomingPage.value++;
+const nextMendatangPage = () => {
+    if (currentMendatangPage.value < totalMendatangPages.value) {
+        currentMendatangPage.value++;
     }
 };
 
 // Generate links array in Laravel-paginator format for PaginationNav
 const upcomingPaginationLinks = computed(() => {
-    const total = totalUpcomingPages.value;
-    const current = currentUpcomingPage.value;
+    const total = totalMendatangPages.value;
+    const current = currentMendatangPage.value;
 
     const links: { url: string | null; label: string; active: boolean }[] = [];
 
     // Previous
-    links.push({ url: current > 1 ? `#page-${current - 1}` : null, label: 'Previous', active: false });
+    links.push({ url: current > 1 ? `#page-${current - 1}` : null, label: 'Sebelumnya', active: false });
 
     // Page numbers
     for (let i = 1; i <= total; i++) {
@@ -485,21 +485,21 @@ const upcomingPaginationLinks = computed(() => {
     }
 
     // Next
-    links.push({ url: current < total ? `#page-${current + 1}` : null, label: 'Next', active: false });
+    links.push({ url: current < total ? `#page-${current + 1}` : null, label: 'Berikutnya', active: false });
 
     return links;
 });
 
-const handleUpcomingPageClick = (_url: string) => {
+const handleMendatangPageClick = (_url: string) => {
     // Extract page number from URL (#page-N)
     const match = _url.match(/#page-(\d+)/);
     if (match) {
-        currentUpcomingPage.value = parseInt(match[1]);
+        currentMendatangPage.value = parseInt(match[1]);
     }
 };
 
 watch([activeRoomId, activeOrgId, agendaTab], () => {
-    currentUpcomingPage.value = 1;
+    currentMendatangPage.value = 1;
 });
 
 const formatDateLong = (dateStr: string) => {
@@ -529,7 +529,7 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
 
 <template>
 
-    <Head title="Dashboard" />
+    <Head title="Beranda" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="space-y-6 p-6">
@@ -558,7 +558,7 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
                 <CardHeader class="pb-3 border-b border-slate-50 dark:border-slate-800/50">
                     <div class="flex items-center gap-2 text-blue-900 dark:text-blue-400">
                         <CalendarCheck2 class="h-5 w-5" />
-                        <CardTitle class="text-lg">Check-in & Check-out Rapat Saya</CardTitle>
+                        <CardTitle class="text-lg">Konfirmasi Masuk & Keluar Rapat Saya</CardTitle>
                     </div>
                     <CardDescription>
                         Konfirmasi kehadiran saat mulai menggunakan ruangan dan check-out setelah rapat selesai.
@@ -645,24 +645,24 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
                             :class="agendaTab === 'today' ? 'bg-white dark:bg-slate-900 shadow-xs text-blue-900 dark:text-blue-400 font-semibold' : 'text-slate-600 dark:text-slate-400'"
                             @click="agendaTab = 'today'">
                             <Clock class="h-4 w-4" />
-                            Hari Ini ({{ todayMeetings.length }})
+                            Hari Ini ({{ todayRapats.length }})
                         </Button>
                         <Button variant="ghost" size="sm" class="h-8 gap-1.5 px-3 cursor-pointer"
                             :class="agendaTab === 'upcoming' ? 'bg-white dark:bg-slate-900 shadow-xs text-blue-900 dark:text-blue-400 font-semibold' : 'text-slate-600 dark:text-slate-400'"
                             @click="agendaTab = 'upcoming'">
                             <List class="h-4 w-4" />
-                            Mendatang ({{ upcomingMeetings.length }})
+                            Mendatang ({{ upcomingRapats.length }})
                         </Button>
                     </div>
                 </CardHeader>
                 <CardContent class="pt-4 space-y-4">
                     <!-- Tab 1: Hari Ini -->
                     <div v-if="agendaTab === 'today'">
-                        <div v-if="todayMeetings.length === 0" class="py-8 text-center text-sm text-muted-foreground">
+                        <div v-if="todayRapats.length === 0" class="py-8 text-center text-sm text-muted-foreground">
                             Tidak ada rapat yang terjadwal hari ini.
                         </div>
                         <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                            <div v-for="meeting in todayMeetings" :key="meeting.id"
+                            <div v-for="meeting in todayRapats" :key="meeting.id"
                                 class="p-4 border border-slate-100 dark:border-slate-800 rounded-xl bg-slate-50/50 dark:bg-slate-900/50 flex items-start gap-3">
                                 <div class="p-2 bg-blue-50 dark:bg-blue-950/40 rounded-lg text-blue-900 dark:text-blue-400 shrink-0">
                                     <Clock class="h-4 w-4" />
@@ -688,11 +688,11 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
 
                     <!-- Tab 2: Mendatang (With Pagination 10 Items) -->
                     <div v-else class="space-y-4">
-                        <div v-if="upcomingMeetings.length === 0" class="py-8 text-center text-sm text-muted-foreground">
+                        <div v-if="upcomingRapats.length === 0" class="py-8 text-center text-sm text-muted-foreground">
                             Tidak ada jadwal rapat mendatang.
                         </div>
                         <div v-else class="space-y-3">
-                            <div v-for="booking in paginatedUpcomingMeetings" :key="booking.id"
+                            <div v-for="booking in paginatedMendatangRapats" :key="booking.id"
                                 class="p-4 border border-slate-100 dark:border-slate-800 rounded-xl bg-slate-50/50 dark:bg-slate-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/80 dark:hover:bg-slate-800/60 transition-colors">
                                 <div class="space-y-1">
                                     <div class="flex items-center gap-2">
@@ -727,13 +727,13 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
                             </div>
 
                             <!-- Pagination Controls -->
-                            <div v-if="totalUpcomingPages > 1" class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+                            <div v-if="totalMendatangPages > 1" class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
                                 <div class="text-xs text-slate-500">
-                                    Menampilkan {{ ((currentUpcomingPage - 1) * upcomingPageSize) + 1 }} - {{ Math.min(currentUpcomingPage * upcomingPageSize, upcomingMeetings.length) }} dari {{ upcomingMeetings.length }} rapat
+                                    Menampilkan {{ ((currentMendatangPage - 1) * upcomingPageSize) + 1 }} - {{ Math.min(currentMendatangPage * upcomingPageSize, upcomingRapats.length) }} dari {{ upcomingRapats.length }} rapat
                                 </div>
                                 <PaginationNav
                                     :links="upcomingPaginationLinks"
-                                    :on-page-click="handleUpcomingPageClick"
+                                    :on-page-click="handleMendatangPageClick"
                                 />
                             </div>
                         </div>
@@ -759,7 +759,7 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
                     <div class="flex flex-col sm:flex-row gap-4">
                         <!-- Rooms Filter Dropdown -->
                         <div class="space-y-2 relative flex-1 max-w-xs md:max-w-sm" ref="roomDropdownRef">
-                            <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Filter Ruangan</label>
+                            <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Saring Ruangan</label>
                             <div>
                                 <!-- Dropdown Trigger Button -->
                                 <Button variant="outline" size="sm"
@@ -814,7 +814,7 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
 
                         <!-- Divisi Filter Dropdown -->
                         <div class="space-y-2 relative flex-1 max-w-xs md:max-w-sm" ref="orgDropdownRef">
-                            <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Filter Divisi</label>
+                            <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Saring Divisi</label>
                             <div>
                                 <!-- Dropdown Trigger Button -->
                                 <Button variant="outline" size="sm"
@@ -963,16 +963,16 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
                 </CardContent>
             </Card>
 
-            <!-- Riwayat Booking Saya (Full Width Table) -->
+            <!-- Riwayat Pemesanan Saya (Full Width Table) -->
             <Card class="border-slate-100 dark:border-slate-800 w-full shadow-xs mt-6">
                 <CardHeader class="pb-3 border-b border-slate-50 dark:border-slate-800/50 flex flex-row items-center justify-between">
                     <div>
                         <div class="flex items-center gap-2 text-blue-900 dark:text-blue-400">
                             <Clock class="h-5 w-5" />
-                            <CardTitle class="text-lg">Riwayat Booking Saya</CardTitle>
+                            <CardTitle class="text-lg">Riwayat Pemesanan Saya</CardTitle>
                         </div>
                         <CardDescription>
-                            Menampilkan status 5 booking ruangan terakhir Anda
+                            Showing status 5 booking ruangan terakhir Anda
                         </CardDescription>
                     </div>
                     <Button as-child variant="outline" size="sm" class="cursor-pointer">
