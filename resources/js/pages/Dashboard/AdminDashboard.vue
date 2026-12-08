@@ -147,7 +147,7 @@ const formatDateDMY = (dateStr: string) => {
                     Panel Administrasi RBMS
                 </h1>
                 <p class="text-sm text-muted-foreground mt-1">
-                    Kelola antrean persetujuan booking ruangan, data user, ruangan, dan organisasi perusahaan.
+                    Kelola antrean persetujuan pemesanan ruangan, data pengguna, ruangan, dan organisasi perusahaan.
                 </p>
             </div>
 
@@ -166,7 +166,7 @@ const formatDateDMY = (dateStr: string) => {
                             {{ localStats.pendingCount }}
                         </div>
                         <p class="text-xs text-muted-foreground mt-1">
-                            Booking menunggu diproses
+                            Pemesanan menunggu diproses
                         </p>
                     </CardContent>
                 </Card>
@@ -248,7 +248,7 @@ const formatDateDMY = (dateStr: string) => {
                 </CardHeader>
                 <CardContent class="pt-4">
                     <div v-if="recentPending.length === 0" class="py-12 text-center text-sm text-muted-foreground">
-                        Tidak ada antrean persetujuan booking pending saat ini.
+                        Tidak ada antrean persetujuan pemesanan menunggu saat ini.
                     </div>
                     <div v-else class="overflow-x-auto">
                         <table class="w-full text-left border-collapse text-sm">

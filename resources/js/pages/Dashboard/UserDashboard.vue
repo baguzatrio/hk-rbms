@@ -547,7 +547,7 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
                     <Button as-child class="bg-blue-900 hover:bg-blue-800 text-white gap-2 shadow-xs cursor-pointer">
                         <Link href="/bookings/create">
                             <CalendarPlus class="h-4 w-4" />
-                            Booking Ruangan
+                            Pesan Ruangan
                         </Link>
                     </Button>
                 </div>
@@ -931,7 +931,7 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
                                             type="button"
                                             class="opacity-0 group-hover:opacity-100 text-[10px] text-blue-900 dark:text-blue-400 font-bold hover:underline cursor-pointer transition-opacity"
                                             @click.stop="goToCreateBooking(cell.date)">
-                                            + Booking
+                                            + Pesan
                                         </button>
                                     </div>
 
@@ -972,7 +972,7 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
                             <CardTitle class="text-lg">Riwayat Pemesanan Saya</CardTitle>
                         </div>
                         <CardDescription>
-                            Showing status 5 booking ruangan terakhir Anda
+                            Menampilkan status 5 pemesanan ruangan terakhir Anda
                         </CardDescription>
                     </div>
                     <Button as-child variant="outline" size="sm" class="cursor-pointer">
@@ -981,7 +981,7 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
                 </CardHeader>
                 <CardContent class="pt-4">
                     <div v-if="myBookings.length === 0" class="py-8 text-center text-sm text-muted-foreground">
-                        Anda belum pernah membuat booking ruangan.
+                        Anda belum pernah membuat pemesanan ruangan.
                     </div>
                     <div v-else class="overflow-x-auto">
                         <table class="w-full text-left border-collapse text-sm">

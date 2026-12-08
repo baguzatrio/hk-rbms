@@ -245,8 +245,8 @@ const closeDetailModal = () => {
 // Cancel booking
 const confirmCancel = (booking: BookingItem) => {
     Swal.fire({
-        title: 'Batalkan Booking?',
-        text: `Apakah Anda yakin ingin membatalkan booking "${booking.title}"? Tindakan ini tidak dapat dibatalkan.`,
+        title: 'Batalkan Pemesanan?',
+        text: `Apakah Anda yakin ingin membatalkan pemesanan "${booking.title}"? Tindakan ini tidak dapat dibatalkan.`,
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#ef4444',
@@ -273,7 +273,7 @@ const confirmCancel = (booking: BookingItem) => {
             } catch (err: any) {
                 Swal.fire({
                     title: 'Gagal!',
-                    text: err.response?.data?.message || 'Terjadi kesalahan saat membatalkan booking.',
+                    text: err.response?.data?.message || 'Terjadi kesalahan saat membatalkan pemesanan.',
                     icon: 'error',
                     confirmButtonColor: '#1e3a8a',
                     background: document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff',
@@ -388,7 +388,7 @@ const confirmCheckOut = (booking: BookingItem) => {
                         Pemesanan Ruangan Saya
                     </h1>
                     <p class="text-sm text-muted-foreground mt-1">
-                        Pantau status pengajuan booking ruang rapat Anda dan lakukan pembatalan mandiri.
+                        Pantau status pengajuan pemesanan ruang rapat Anda dan lakukan pembatalan mandiri.
                     </p>
                 </div>
                 <Button as-child

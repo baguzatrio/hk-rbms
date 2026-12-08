@@ -188,7 +188,7 @@ const qrCodeUrl = computed(() => {
                         Tidak Ada Kegiatan Berlangsung
                     </h2>
                     <p class="text-slate-500 dark:text-slate-400 max-w-md text-base">
-                        Ruangan ini kosong saat ini. Anda dapat menggunakannya atau melakukan booking lewat aplikasi
+                        Ruangan ini kosong saat ini. Anda dapat menggunakannya atau melakukan pemesanan lewat aplikasi
                         portal HK RBMS.
                     </p>
                 </div>
@@ -249,7 +249,7 @@ const qrCodeUrl = computed(() => {
                 </div>
             </div>
 
-            <!-- Booking QR Code Card -->
+            <!-- Kartu Kode QR Pemesanan -->
             <div
                 class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800/60 rounded-2xl p-6 shadow-xs flex flex-col items-center justify-center text-center">
                 <div class="mb-3">
