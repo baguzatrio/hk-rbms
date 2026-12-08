@@ -599,7 +599,7 @@ const canShowCancel = (booking: BookingItem) => {
                         <Button type="button" variant="ghost" size="sm" class="h-8 gap-1.5 px-3 text-xs cursor-pointer"
                             :class="activeTab === 'approval' ? 'bg-white dark:bg-slate-900 shadow-xs text-blue-900 dark:text-blue-400 font-semibold' : 'text-slate-600 dark:text-slate-400'"
                             @click="activeTab = 'approval'">
-                            Persetujuan (Approval)
+                            Persetujuan
                         </Button>
                         <Button type="button" variant="ghost" size="sm" class="h-8 gap-1.5 px-3 text-xs cursor-pointer"
                             :class="activeTab === 'all' ? 'bg-white dark:bg-slate-900 shadow-xs text-blue-900 dark:text-blue-400 font-semibold' : 'text-slate-600 dark:text-slate-400'"
@@ -824,7 +824,7 @@ const canShowCancel = (booking: BookingItem) => {
                     class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-950/40">
                     <div class="flex items-center gap-2">
                         <ClipboardList class="h-5 w-5 text-blue-900 dark:text-blue-400" />
-                        <h2 class="text-base font-bold text-slate-900 dark:text-white">Detail Informasi Pemesanan (Admin)</h2>
+                        <h2 class="text-base font-bold text-slate-900 dark:text-white">Detail Informasi Pemesanan</h2>
                     </div>
                     <Button variant="ghost" size="icon"
                         class="h-8 w-8 rounded-full cursor-pointer text-slate-400 hover:text-slate-955 dark:hover:text-white"
@@ -886,7 +886,7 @@ const canShowCancel = (booking: BookingItem) => {
                                 </p>
                             </div>
                             <div class="space-y-1">
-                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Penanggung Jawab (PIC)</span>
+                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Penanggung Jawab</span>
                                 <p class="font-semibold text-slate-800 dark:text-slate-200">
                                     {{ activeBooking.pic_name || 'Tidak dicantumkan' }}
                                 </p>

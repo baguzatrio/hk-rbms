@@ -284,7 +284,7 @@ const confirmCancel = (booking: BookingItem) => {
     });
 };
 
-// Check-in / Check-out
+// Konfirmasi Masuk / Keluar
 const confirmCheckIn = (booking: BookingItem) => {
     Swal.fire({
         title: 'Konfirmasi Masuk Ruangan?',
@@ -596,7 +596,7 @@ const confirmCheckOut = (booking: BookingItem) => {
                             </div>
                         </div>
 
-                        <!-- Check-in / Check-out -->
+                        <!-- Konfirmasi Masuk / Keluar -->
                         <div v-if="activeBooking.checked_in_at || activeBooking.checked_out_at"
                             class="grid gap-4 md:grid-cols-2 bg-emerald-50/50 dark:bg-emerald-950/10 p-4 border border-emerald-100 dark:border-emerald-900/30 rounded-xl">
                             <div class="space-y-1">
@@ -614,7 +614,7 @@ const confirmCheckOut = (booking: BookingItem) => {
                                     Waktu Keluar
                                 </span>
                                 <p class="font-semibold text-slate-800 dark:text-slate-200">
-                                    {{ activeBooking.checked_out_at ? formatDateTime(activeBooking.checked_out_at) : 'Belum check-out' }}
+                                    {{ activeBooking.checked_out_at ? formatDateTime(activeBooking.checked_out_at) : 'Belum keluar' }}
                                 </p>
                             </div>
                         </div>

@@ -207,7 +207,7 @@ const submit = async () => {
 
 <template>
 
-    <Head title="Tambah Pemesanan (Admin)" />
+    <Head title="Tambah Pemesanan" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="space-y-6 p-6">
@@ -221,7 +221,7 @@ const submit = async () => {
                 </Button>
                 <div>
                     <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                        Tambah Pemesanan Baru (Admin)
+                        Tambah Pemesanan Baru
                     </h1>
                 </div>
             </div>

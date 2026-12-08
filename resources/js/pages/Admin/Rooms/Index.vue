@@ -579,7 +579,7 @@ const formatDateDMY = (dateStr: string) => {
                     <div class="space-y-3">
                         <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5 border-b border-slate-100 dark:border-slate-800/80 pb-2">
                             <Calendar class="h-4 w-4 text-amber-500" />
-                            Daftar Persetujuan Rapat Pending
+                            Daftar Persetujuan Rapat Menunggu
                         </h3>
 
                         <!-- Loading Indicator -->

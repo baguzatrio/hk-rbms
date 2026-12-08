@@ -171,7 +171,7 @@ const confirmCheckIn = (booking: Booking) => {
             } catch (err: any) {
                 Swal.fire({
                     title: 'Gagal Masuk Ruangan!',
-                    text: err.response?.data?.message || 'Terjadi kesalahan saat melakukan check-in.',
+                    text: err.response?.data?.message || 'Terjadi kesalahan saat melakukan konfirmasi masuk ruangan.',
                     icon: 'error',
                     confirmButtonColor: '#1e3a8a',
                     background: document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff',
@@ -212,7 +212,7 @@ const confirmCheckOut = (booking: Booking) => {
             } catch (err: any) {
                 Swal.fire({
                     title: 'Gagal Keluar Ruangan!',
-                    text: err.response?.data?.message || 'Terjadi kesalahan saat melakukan check-out.',
+                    text: err.response?.data?.message || 'Terjadi kesalahan saat melakukan konfirmasi keluar ruangan.',
                     icon: 'error',
                     confirmButtonColor: '#1e3a8a',
                     background: document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff',
@@ -553,7 +553,7 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
                 </div>
             </div>
 
-            <!-- Check-in / Check-out Rapat Saya Hari Ini -->
+            <!-- Konfirmasi Masuk / Keluar Rapat Saya Hari Ini -->
             <Card class="border-slate-100 dark:border-slate-800 w-full shadow-xs">
                 <CardHeader class="pb-3 border-b border-slate-50 dark:border-slate-800/50">
                     <div class="flex items-center gap-2 text-blue-900 dark:text-blue-400">
@@ -561,7 +561,7 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
                         <CardTitle class="text-lg">Konfirmasi Masuk & Keluar Rapat Saya</CardTitle>
                     </div>
                     <CardDescription>
-                        Konfirmasi kehadiran saat mulai menggunakan ruangan dan check-out setelah rapat selesai.
+                        Konfirmasi kehadiran saat mulai menggunakan ruangan dan konfirmasi keluar setelah rapat selesai.
                     </CardDescription>
                 </CardHeader>
                 <CardContent class="pt-4">
@@ -596,13 +596,13 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
                             <div class="flex flex-wrap items-center justify-between gap-2 mt-auto pt-2 border-t border-slate-100 dark:border-slate-800">
                                 <div class="text-[11px] text-muted-foreground">
                                     <span v-if="meeting.checked_out_at" class="font-medium text-slate-500">
-                                        Check-out {{ formatDateTime(meeting.checked_out_at) }}
+                                        Keluar {{ formatDateTime(meeting.checked_out_at) }}
                                     </span>
                                     <span v-else-if="meeting.checked_in_at" class="font-semibold text-emerald-600 dark:text-emerald-400">
-                                        Check-in {{ formatDateTime(meeting.checked_in_at) }}
+                                        Masuk {{ formatDateTime(meeting.checked_in_at) }}
                                     </span>
                                     <span v-else-if="meeting.can_check_in" class="font-medium text-blue-900 dark:text-blue-400">
-                                        Siap check-in
+                                        Siap masuk
                                     </span>
                                     <span v-else>Menunggu jam rapat</span>
                                 </div>
@@ -611,13 +611,13 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
                                         class="h-8 bg-emerald-600 hover:bg-emerald-700 text-white text-xs cursor-pointer gap-1.5 shadow-xs"
                                         @click="confirmCheckIn(meeting)">
                                         <LogIn class="h-3.5 w-3.5" />
-                                        Check-in
+                                        Masuk Ruangan
                                     </Button>
                                     <Button v-if="meeting.can_check_out" size="sm"
                                         class="h-8 bg-amber-600 hover:bg-amber-700 text-white text-xs cursor-pointer gap-1.5 shadow-xs"
                                         @click="confirmCheckOut(meeting)">
                                         <LogOut class="h-3.5 w-3.5" />
-                                        Check-out
+                                        Keluar Ruangan
                                     </Button>
                                 </div>
                             </div>
@@ -1020,10 +1020,10 @@ const isPastBooking = (dateVal: string | Date, finishHour: string) => {
                                                 {{ getStatusBadge(booking.status).label }}
                                             </Badge>
                                             <span v-if="booking.checked_out_at" class="text-[10px] text-slate-500">
-                                                Check-out {{ formatDateTime(booking.checked_out_at) }}
+                                                Keluar Ruangan {{ formatDateTime(booking.checked_out_at) }}
                                             </span>
                                             <span v-else-if="booking.checked_in_at" class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
-                                                Check-in {{ formatDateTime(booking.checked_in_at) }}
+                                                Masuk Ruangan {{ formatDateTime(booking.checked_in_at) }}
                                             </span>
                                         </div>
                                     </td>
